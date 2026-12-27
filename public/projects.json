@@ -333,16 +333,15 @@
     "image": "nyan-duello.jpg",
     "accent": "#bd6d96",
     "summary": "Gökkuşağını peşine tak. Reçel ve Çokokrem düellosuna katıl.",
-    "description": "Patilerini kanat gibi kullanan Nyan Cat ile tek çırpışta havalan. Rakip kedinin Çokokrem saldırılarından kaçarken hedefi yeşil nişangâhta yakala ve ellerini birleştirerek reçel fırlat.",
-    "vehicle": "Nyan Cat",
+    "description": "Tek başına Shadow Cat’e karşı uç veya çevrimiçi bir rakiple düelloya gir. İlk oyuncu kedisini seçer, diğer kedi ikinci oyuncuya kalır. Nyan Cat reçel, Shadow Cat Çokokrem fırlatır.",
+    "vehicle": "Nyan Cat ve Shadow Cat",
     "setting": "Kozmik düello alanı",
-    "objective": "Beş reçel isabetiyle rakibini yen; kendi üç canını koru.",
+    "objective": "Çevrimiçi düelloda iki kedinin de beş canı var. Tek oyunculu görevde üç canını koruyarak rakibini beş kez vur.",
     "features": [
-      "Tek çırpışla kalkış",
-      "Beş reçel isabetiyle zafer",
-      "Hasar alınca üç saniyelik miyav",
-      "Zaferde reçel görseli ve Tamek müziği",
-      "Yenilgide Çokokrem görseli; Çokokrem ve Fah müzikleri"
+      "Tek oyunculu görev ve çevrimiçi düello",
+      "İlk oyuncuya kedi seçimi",
+      "Beş isabetle zafer",
+      "Hasar alınca üç saniyelik miyav"
     ],
     "keys": [
       [
@@ -355,11 +354,11 @@
       ],
       [
         "Boşluk",
-        "Reçel fırlat"
+        "Ateş et"
       ],
       [
         "P",
-        "Duraklat / devam et"
+        "Tek oyunculu oyunu duraklat"
       ]
     ],
     "gesture": "Kollarını kaldırıp aşağı çırparak yüksel. Rakibe kilitlenince ellerini birleştirerek saldır."

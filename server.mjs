@@ -4,6 +4,7 @@ import { stat, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { attachNebula } from './nebula-server.mjs';
+import { attachNyan } from './nyan-server.mjs';
 
 const defaultRoot = fileURLToPath(new URL('./public/', import.meta.url));
 const types = {
@@ -28,7 +29,7 @@ export function createServer({ root = defaultRoot } = {}) {
     let pathname;
     try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
     catch { res.writeHead(400); res.end('Bad request'); return; }
-    if (nebula(req, res, pathname)) return;
+    if (nebula(req, res, pathname) || nyan(req, res, pathname)) return;
     if (!['GET', 'HEAD'].includes(req.method)) {
       res.writeHead(405, { Allow: 'GET, HEAD' }); res.end('Method not allowed'); return;
     }
@@ -87,6 +88,7 @@ export function createServer({ root = defaultRoot } = {}) {
     }
   });
   const nebula = attachNebula(server);
+  const nyan = attachNyan(server);
   return server;
 }
 

@@ -101,6 +101,19 @@ test('victory plays only the first supplied recording and stops gameplay effects
   assert.equal(lossVideos.length,0);
 });
 
+test('online result music follows the winning cat and only losers get the extra track',async()=>{
+  const winner=await start();
+  winner.audio.finish('won','shadow');
+  assert.equal(winner.media[1].src,NYAN_AUDIO_URLS.lost);
+  winner.media[1].end();
+  assert.equal(winner.audio.getState().outcome.completed,true);
+  const loser=await start();
+  loser.audio.finish('lost','nyan');
+  assert.equal(loser.media[1].src,NYAN_AUDIO_URLS.won);
+  loser.media[1].end();
+  assert.equal(loser.media[1].src,NYAN_AUDIO_URLS.lostExtra);
+});
+
 test('the final player hit retains its full meow even if its download completes after loss',async()=>{
   let resolveDownload;
   const download=new Promise(resolve=>{resolveDownload=resolve;});

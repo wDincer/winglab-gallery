@@ -1,4 +1,18 @@
-# Nyan Cat — Beş isabet ve sonuç sesleri
+# Miyavlayan Keçiler · Kozmik Düello
+
+## Çevrimiçi düello
+
+Giriş ekranında klavye veya kamera kontrolünü seçip **Çok oyunculu** düğmesine bas. Odaya ilk giren oyuncu Nyan Cat veya Shadow Cat’i seçer. İkinci oyuncu, seçim henüz tamamlanmadıysa bekler ve kalan kediyle katılır. Seçim sabitlenince iki oyuncu da kedisini üç saniyelik geri sayımda görür.
+
+İki kedi de havada ve beş canla başlar. Nyan Cat reçel, Shadow Cat Çokokrem fırlatır. Boşluk ile ateş et veya ellerini birleştir. B ile çırp, sağ ve sol oklarla dön. Rakibini beş kez vurduğunda kazanırsın. İki kedi aynı anda son canını kaybederse sonuç beraberliktir.
+
+Karşılaşma çevrimiçiyken duraklatılamaz. Bir oyuncu ayrılırsa diğeri yeni bir rakip arayabilir veya menüye dönebilir. **Yeni rakip ara** her seferinde yeni bir eşleşme başlatır. İlk oyuncu olma sırası yeniden belirlenir.
+
+### Sunucu
+
+İki oyuncu da aynı sunucuda `/oyunlar/nyan-duello/` adresini açmalı. Tarayıcıdan sunucuya yalnızca uçuş ve ateş komutları ile kedi seçimi gider. Sunucu kedi atamalarını, uçuşu, atışları, isabetleri ve sonucu yönetir. Kuyruk ve maçlar bellekte saklanır. `/api/nyan/stream` SSE akışını ve `/api/nyan/select`, `/api/nyan/input`, `/api/nyan/leave` POST isteklerini tek bir sunucu sürecine yönlendir.
+
+## Tek oyunculu mod ve sesler
 
 Shadow Cat beş reçel isabetiyle yenilir. Oyuncunun üç canı korunur. Rakibin can göstergesi, isabet sayacı, yardım ve sonuç metinleri beş isabete göre güncellenmiştir.
 

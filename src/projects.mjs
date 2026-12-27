@@ -74,10 +74,10 @@ export const projects = [
   {
     slug: 'nyan-duello', title: 'Nyan Cat Düellosu', team: 'Miyavlayan Keçiler', date: '2026-11-01', time: '10:20', mode: 'eagle', genre: 'Düello', image: 'nyan-duello.jpg', accent: '#bd6d96',
     summary: 'Gökkuşağını peşine tak. Reçel ve Çokokrem düellosuna katıl.',
-    description: 'Patilerini kanat gibi kullanan Nyan Cat ile tek çırpışta havalan. Rakip kedinin Çokokrem saldırılarından kaçarken hedefi yeşil nişangâhta yakala ve ellerini birleştirerek reçel fırlat.',
-    vehicle: 'Nyan Cat', setting: 'Kozmik düello alanı', objective: 'Beş reçel isabetiyle rakibini yen; kendi üç canını koru.',
-    features: ['Tek çırpışla kalkış', 'Beş reçel isabetiyle zafer', 'Hasar alınca üç saniyelik miyav', 'Zaferde reçel görseli ve Tamek müziği', 'Yenilgide Çokokrem görseli; Çokokrem ve Fah müzikleri'],
-    keys: [['B', 'Kanat çırp'], ['← →', 'Yön değiştir'], ['Boşluk', 'Reçel fırlat'], ['P', 'Duraklat / devam et']],
+    description: 'Tek başına Shadow Cat’e karşı uç veya çevrimiçi bir rakiple düelloya gir. İlk oyuncu kedisini seçer, diğer kedi ikinci oyuncuya kalır. Nyan Cat reçel, Shadow Cat Çokokrem fırlatır.',
+    vehicle: 'Nyan Cat ve Shadow Cat', setting: 'Kozmik düello alanı', objective: 'Çevrimiçi düelloda iki kedinin de beş canı var. Tek oyunculu görevde üç canını koruyarak rakibini beş kez vur.',
+    features: ['Tek oyunculu görev ve çevrimiçi düello', 'İlk oyuncuya kedi seçimi', 'Beş isabetle zafer', 'Hasar alınca üç saniyelik miyav'],
+    keys: [['B', 'Kanat çırp'], ['← →', 'Yön değiştir'], ['Boşluk', 'Ateş et'], ['P', 'Tek oyunculu oyunu duraklat']],
     gesture: 'Kollarını kaldırıp aşağı çırparak yüksel. Rakibe kilitlenince ellerini birleştirerek saldır.'
   },
   {

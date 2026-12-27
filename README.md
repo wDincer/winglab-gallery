@@ -12,6 +12,12 @@ Yerel deneme için `npm run dev` komutunu çalıştırıp iki tarayıcı pencere
 
 Sunucu uçuşu, ışınları ve hasarı saniyede 60 adımda hesaplar. İstemciye saniyede 20 durum güncellemesi gönderir. Eşleşmeler bellekte tutulduğu için tek Node.js süreci veya tek Docker kopyası kullan. Oyunla aynı alan adındaki `/api/nebula/stream` için SSE akışına, `/api/nebula/input` ve `/api/nebula/leave` için POST isteklerine izin ver. Ters vekil sunucuda akış tamponlamasını kapat ve özgün Host ile X-Forwarded-Proto başlıklarını koru. Yalnızca statik dosyaları sunmak düello için yeterli olmaz.
 
+## Miyavlayan Keçiler çevrimiçi düello
+
+`/oyunlar/nyan-duello/` sayfasındaki **Çok oyunculu** seçeneğiyle katıl. İlk oyuncu kedisini seçer. İkinci oyuncuya kalan kedi atanır. İki oyuncu da beş canla uçuşa başlar. **Tek oyunculu** modda üç canla bilgisayara karşı oynarsın.
+
+Nebula Wing ile aynı sunucuyu kullanan bu oyun kendi eşleştirme sırasına sahiptir. `/api/nyan/` altındaki SSE ve POST isteklerini de aynı Node.js sürecine yönlendir. [Oyun ve sunucu ayrıntıları](docs/nyan-duello.md)
+
 ## Docker Compose ile çalıştırma
 
 Docker Desktop veya Docker Engine ve Compose kurulu olmalıdır. Bu klasörde:

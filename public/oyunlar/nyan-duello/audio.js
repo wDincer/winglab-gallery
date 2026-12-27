@@ -169,13 +169,17 @@ export class NyanAudio{
     };
     media.addEventListener('ended',this.resultEnded);
   }
-  finish(kind){
+  finish(kind,winningCat){
     if(this.disposed||!['won','lost'].includes(kind)||this.outcome)return;
     this.running=false;this.effectVersions.hit++;
     if(kind==='won')this.effectVersions.hurt++;
     for(const voice of [...this.voices])if(kind==='won'||voice.kind!=='hurt')this.stopVoice(voice);
     this.pauseMedia(this.music,true);
-    this.outcome={kind,index:0,completed:false,tracks:kind==='won'?[NYAN_AUDIO_URLS.won]:[NYAN_AUDIO_URLS.lost,NYAN_AUDIO_URLS.lostExtra]};
+    // Online, either player can win with either team's product.
+    const jamWon=winningCat?winningCat==='nyan':kind==='won';
+    const tracks=[jamWon?NYAN_AUDIO_URLS.won:NYAN_AUDIO_URLS.lost];
+    if(kind==='lost')tracks.push(NYAN_AUDIO_URLS.lostExtra);
+    this.outcome={kind,index:0,completed:false,tracks};
     this.prepareResult();this.sync();
   }
   reset(){
