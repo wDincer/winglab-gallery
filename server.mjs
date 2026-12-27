@@ -3,6 +3,7 @@ import { createReadStream, readFileSync } from 'node:fs';
 import { stat, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { attachNebula } from './nebula-server.mjs';
 
 const defaultRoot = fileURLToPath(new URL('./public/', import.meta.url));
 const types = {
@@ -20,16 +21,17 @@ export function createServer({ root = defaultRoot } = {}) {
   const base = path.resolve(root);
   const catalog = JSON.parse(readFileSync(path.join(base, 'projects.json'), 'utf8'));
   const entries = new Map(catalog.filter(p => p.entry).map(p => [`/oyunlar/${p.slug}/`, p.entry]));
-  return http.createServer(async (req, res) => {
+  const server = http.createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(self), microphone=()');
-    if (!['GET', 'HEAD'].includes(req.method)) {
-      res.writeHead(405, { Allow: 'GET, HEAD' }); res.end('Method not allowed'); return;
-    }
     let pathname;
     try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
     catch { res.writeHead(400); res.end('Bad request'); return; }
+    if (nebula(req, res, pathname)) return;
+    if (!['GET', 'HEAD'].includes(req.method)) {
+      res.writeHead(405, { Allow: 'GET, HEAD' }); res.end('Method not allowed'); return;
+    }
     if (pathname === '/api/health') {
       res.writeHead(200, { 'Content-Type': types['.json'], 'Cache-Control': 'no-store' });
       res.end(req.method === 'HEAD' ? undefined : JSON.stringify({ status: 'ok', projects: 14 })); return;
@@ -84,6 +86,8 @@ export function createServer({ root = defaultRoot } = {}) {
       catch { res.end('<h1>Sayfa bulunamadı</h1><a href="/">Projelere dön</a>'); }
     }
   });
+  const nebula = attachNebula(server);
+  return server;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

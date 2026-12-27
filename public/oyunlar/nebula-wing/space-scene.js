@@ -52,7 +52,8 @@ export function createSpaceScene(canvas){
     dust.position.set(f.position.x,f.position.y,f.position.z);
     if(active&&!intro){for(let i=2;i<dustData.length;i+=3){dustData[i]+=state.speed*.514*dt;if(dustData[i]>40)dustData[i]=-1100;}dustGeo.attributes.position.needsUpdate=true;}
     dust.visible=!intro;
-    for(const enemy of combat.enemies){
+    for(const model of enemies.values())model.visible=false;
+    for(const enemy of intro?[]:combat.enemies){
       if(!enemies.has(enemy.id)){const model=enemy.type==='cruiser'?createCruiser():createFighter(enemy.type);scene.add(model);enemies.set(enemy.id,model);}
       const model=enemies.get(enemy.id);model.visible=!intro&&!enemy.dead;model.position.set(enemy.position.x,enemy.position.y,enemy.position.z);model.rotation.set(enemy.pitch*Math.PI/180,-enemy.heading*Math.PI/180,-enemy.bank*Math.PI/180,'YXZ');
       for(const engine of model.userData.engines)engine.material.opacity=enemy.flash>0?1:.8;

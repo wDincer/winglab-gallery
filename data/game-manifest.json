@@ -1399,8 +1399,8 @@
       },
       {
         "path": "combat-app.js",
-        "size": 18759,
-        "sha256": "669bbb7b708861c66a7ed69bc3e8a48128c3ffebe6e3a1a12a691a54026d7d8d"
+        "size": 26251,
+        "sha256": "69ef03266d102ce48b4065669393f9544133322ee24a895704a79ce8a6d8a595"
       },
       {
         "path": "combat.css",
@@ -1433,6 +1433,21 @@
         "sha256": "8f8fcd8e826457a6448c7e08bdfa4dfb291ecd6d6e57813373823cd940d8e660"
       },
       {
+        "path": "duel-client.js",
+        "size": 3571,
+        "sha256": "8a69ce3717edf9849015ddefdc4e6d2d26d2d440b082b6d8603bf1dca410da79"
+      },
+      {
+        "path": "duel-sim.js",
+        "size": 7061,
+        "sha256": "22d38cba41e0c623f60148cfda591400074503cb5040f9db2b8fc065b89acfda"
+      },
+      {
+        "path": "duel.css",
+        "size": 8102,
+        "sha256": "38c799227bb076330d55d0933236f1af5d5ddef805e9a7670a2e4929f405f1d6"
+      },
+      {
         "path": "eagle-geometry.js",
         "size": 760,
         "sha256": "34deeb51091f57ea4b6f5e2053722e904446dddd3b92fb10a235852fb6414abc"
@@ -1459,8 +1474,8 @@
       },
       {
         "path": "index.html",
-        "size": 9065,
-        "sha256": "2a922e47535e0b09e4c69bf48045cad33d2a1f5e373fb4b30ca0e2ba3bc38afe"
+        "size": 11312,
+        "sha256": "fd401e3a74bd1746a96964ff305b73a4fcb3fc3451ee876431c809d2263cc095"
       },
       {
         "path": "laser-audio.js",
@@ -1479,8 +1494,8 @@
       },
       {
         "path": "space-scene.js",
-        "size": 8791,
-        "sha256": "c3774c47338c75016c704d34a3448dcf036697383f98c3fd0268a5396906ddd3"
+        "size": 8861,
+        "sha256": "ba0acc33f26b260d55264369466ebcf56624efd5acee8fce5e1cf3a8670b56aa"
       },
       {
         "path": "starships.js",

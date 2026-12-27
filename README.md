@@ -4,6 +4,14 @@
 
 Oyunlar pakete dahildir. Eski proje klasörlerinin açık olması, eski portlar veya ayrı oyun sunucuları gerekmez. Üçüncü taraf kütüphaneler, kamera modelleri, sesler ve lisans dosyaları oyunlarla birlikte korunmuştur. İlk Docker imajı indirildikten sonra çalışma sırasında internet gerekmez.
 
+## Nebula Wing çevrimiçi düello
+
+`/oyunlar/nebula-wing/` sayfasında klavyeyi veya kamerayı seç. **Tek oyunculu** görevde beş düşman gemisi var. **Çok oyunculu** düelloda ilk pilot ikinci oyuncuyu bekler. Aynı sunucuya bağlanan iki pilot üç saniye sonra karşı karşıya başlar. Başka gemi yoktur. İki gemi aynı anda imha edilirse sonuç beraberliktir. Bir pilot ayrılırsa maç sona erer. Yeni rakip aramak için sonuç ekranındaki düğmeyi kullan.
+
+Yerel deneme için `npm run dev` komutunu çalıştırıp iki tarayıcı penceresinde `http://127.0.0.1:8080/oyunlar/nebula-wing/` adresini aç. Farklı cihazlarda iki pilot da aynı sunucunun adresini kullanmalı. Kamera görüntüsü cihazda işlenir. Sunucu yalnızca uçuş ve ateş komutlarını alır.
+
+Sunucu uçuşu, ışınları ve hasarı saniyede 60 adımda hesaplar. İstemciye saniyede 20 durum güncellemesi gönderir. Eşleşmeler bellekte tutulduğu için tek Node.js süreci veya tek Docker kopyası kullan. Oyunla aynı alan adındaki `/api/nebula/stream` için SSE akışına, `/api/nebula/input` ve `/api/nebula/leave` için POST isteklerine izin ver. Ters vekil sunucuda akış tamponlamasını kapat ve özgün Host ile X-Forwarded-Proto başlıklarını koru. Yalnızca statik dosyaları sunmak düello için yeterli olmaz.
+
 ## Docker Compose ile çalıştırma
 
 Docker Desktop veya Docker Engine ve Compose kurulu olmalıdır. Bu klasörde:

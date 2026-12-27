@@ -65,10 +65,10 @@ export const projects = [
   {
     slug: 'nebula-wing', title: 'Nebula Wing', team: 'WINGLAB', date: '2026-11-01', time: '09:23', mode: 'airplane', genre: 'Uzay savaşı', image: 'nebula-wing.jpg', accent: '#7865a3',
     summary: 'Bulutsuların arasında çift ışınla savaş. Hedefi ortala, kilidi yakala.',
-    description: 'Bulutsularla dolu bir uzayda, farklı düşman araçlarına karşı mücadele et. El çırparak aracının iki yanından ışın gönder. Her araç 100 canla başlar; her ışın isabeti 10 hasar verir.',
-    vehicle: 'Uzay aracı', setting: 'Bulutsu evreni', objective: 'Hedefe kilitlenerek düşman araçlarını yok et ve canını koru.',
-    features: ['İki yandan eşzamanlı ışın', '100 can ve isabet başına 10 hasar', 'Yeşil hedef kilidi ve patlamalar'],
-    keys: [['↑ ↓', 'Kol açısını ayarla'], ['← →', 'Yön değiştir'], ['G', 'Gaz ver']],
+    description: 'Tek oyunculu görevde beş gemilik bir filoyla savaş. Çevrimiçi düelloda ikinci pilot katılınca geri sayım başlar. Uzayda yalnızca sen ve rakibin varsınız.',
+    vehicle: 'Uzay aracı', setting: 'Bulutsu evreni', objective: 'Rakibinin gövdesini 0 HP’ye indir. Nişangâh yeşile döndüğünde el çırp veya X tuşuna bas.',
+    features: ['Tek oyunculu görev ve çevrimiçi 1’e 1 düello', 'Her gemiye 100 HP, ışın başına 10 hasar', 'Çift ışın ve otomatik hedef kilidi'],
+    keys: [['↑ ↓', 'Kol açısını ayarla'], ['← →', 'Yön değiştir'], ['G', 'Gaz ver'], ['X', 'Çift ışın ateşle']],
     gesture: 'Gövdeyle uçuş sırasında hedefi nişangâhın ortasına getir. Ellerini açıp çırparak iki ışın ateşle.'
   },
   {
