@@ -2024,8 +2024,8 @@
     "files": [
       {
         "path": "/app.js",
-        "size": 14734,
-        "sha256": "b5ecc94255f37829214a96a1765e06c25ae6cbcf1d9abb13619c70f1f890310a"
+        "size": 27798,
+        "sha256": "4a0bf652a2b457da164571b957cd1e663331cd190344139e84690f6f648af161"
       },
       {
         "path": "/audio.js",
@@ -2089,13 +2089,28 @@
       },
       {
         "path": "/index.html",
-        "size": 6384,
-        "sha256": "87bbfa103f910c5c4023e402d1a956fc674f47a966cb36258d753935c7f558f8"
+        "size": 8707,
+        "sha256": "0523e45740c22d4a0ef7e09581254bbd873e84e6ca6d98a70c652c2539135f5c"
       },
       {
         "path": "/maze.js",
         "size": 8715,
         "sha256": "8090d2630560b2754a9e06848939bf61d55a9f838c48d23373c2c5e2585978c2"
+      },
+      {
+        "path": "/online-client.js",
+        "size": 3405,
+        "sha256": "a28735df69cdc96d94381b39781d4104846e95477441ec85befc5ad6e5d60221"
+      },
+      {
+        "path": "/online-sim.js",
+        "size": 9071,
+        "sha256": "fd770e998c6118972544145f7642464f7951da10115e5c7215b7fd3eb5a11959"
+      },
+      {
+        "path": "/online.css",
+        "size": 9424,
+        "sha256": "f9fbdb8ba9fe0d3b9f0e8e01621733db4f09f0d6944cd8a2396d8854bead2c43"
       },
       {
         "path": "/pose.js",
@@ -2104,13 +2119,13 @@
       },
       {
         "path": "/room-scene.js",
-        "size": 26079,
-        "sha256": "07d986e3f9e6f04319aa30b44a6424ebc8707181ed87b34b2047526677f7267d"
+        "size": 38870,
+        "sha256": "5942cdf0602f896a30786abf72fa261b9a71390c52595e6aa1fe47b77f4b4622"
       },
       {
         "path": "/rooms.js",
-        "size": 17372,
-        "sha256": "ef0aad0f132d5a5944e78d51db2b07a19e4da5c2d5a449a0afa36e9823f8a588"
+        "size": 18337,
+        "sha256": "c471be1859e9f16816ada2810045e1ae01a4239ea4d7439bf23323a69b14e8cf"
       },
       {
         "path": "/scene.js",
@@ -2169,8 +2184,8 @@
       },
       {
         "path": "powers.js",
-        "size": 3795,
-        "sha256": "2215c2f570568788e9188c77ab37d394579bcd68642c2e59b2e147e2c644b20b"
+        "size": 3802,
+        "sha256": "331c41b81fe0583e3e49f4b763a669fa9e03fc6d7c2e3972f134ca5094c97aed"
       },
       {
         "path": "vendor/APACHE-2.0-LICENSE.txt",

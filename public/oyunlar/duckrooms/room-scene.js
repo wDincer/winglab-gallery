@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {ROOMS,DUCK,clearSight} from './rooms.js?v=duck-waves-v1';
+import {ROOMS,DUCK,clearSight} from './rooms.js?v=duck-online-v1';
 import {createDuck} from './duck-model.js?v=duck-waves-v1';
 
 function seeded(seed=78){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
@@ -40,14 +40,135 @@ function exitSignTexture(arrow='forward'){
   const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
 }
 
-function powerBoxTexture(){
+function snowflake(ctx,x,y,r){
+  ctx.save();ctx.translate(x,y);ctx.scale(r,r);ctx.lineWidth=.09;ctx.lineCap='round';
+  ctx.beginPath();
+  for(let arm=0;arm<6;arm++){
+    ctx.moveTo(0,0);ctx.lineTo(0,-1);
+    for(const side of [-1,1]){
+      ctx.moveTo(0,-.58);ctx.lineTo(side*.25,-.81);
+      ctx.moveTo(0,-.29);ctx.lineTo(side*.19,-.4);
+    }
+    ctx.rotate(Math.PI/3);
+  }
+  ctx.stroke();ctx.restore();
+}
+function powerBoxTexture(ice=false){
   const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
   const ctx=canvas.getContext('2d');
+  if(ice){
+    const fill=ctx.createLinearGradient(0,10,200,256);
+    fill.addColorStop(0,'#008dae');fill.addColorStop(.6,'#064180');fill.addColorStop(1,'#0b2553');
+    ctx.fillStyle='#b6faff';ctx.fillRect(0,0,256,256);
+    ctx.fillStyle=fill;ctx.fillRect(9,9,238,238);
+    ctx.strokeStyle='#52eaff';ctx.lineWidth=4;ctx.strokeRect(19,19,218,218);
+    ctx.strokeStyle='#efffff';snowflake(ctx,128,128,88);
+    const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;return texture;
+  }
   ctx.fillStyle='#efd270';ctx.fillRect(0,0,256,256);
   ctx.fillStyle='#154e54';ctx.fillRect(17,17,222,222);
   ctx.strokeStyle='#61e4d4';ctx.lineWidth=5;ctx.strokeRect(26,26,204,204);
   ctx.fillStyle='#fff2b5';ctx.font='bold 184px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',128,141);
   const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
+}
+
+function segment(parent,from,to,width,material,end=width*.6){
+  const start=new THREE.Vector3(...from),delta=new THREE.Vector3(...to).sub(start);
+  const part=new THREE.Mesh(new THREE.CylinderGeometry(end,width,delta.length(),6),material);
+  part.position.copy(start).addScaledVector(delta,.5);
+  part.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());
+  parent.add(part);return part;
+}
+
+// The controlled pursuer is an articulated, ember-lit variant of the long-limbed helpers.
+function createHunter(){
+  const root=new THREE.Group(),body=new THREE.Group();root.add(body);
+  const shell=new THREE.MeshStandardMaterial({color:0x291a20,flatShading:true,roughness:.43,metalness:.35});
+  const bone=new THREE.MeshStandardMaterial({color:0x594134,flatShading:true,roughness:.7});
+  const ember=new THREE.MeshBasicMaterial({color:0xff541c,toneMapped:false});
+  const core=new THREE.MeshBasicMaterial({color:0xffe589,toneMapped:false});
+  const facet=new THREE.IcosahedronGeometry(1,0);
+  const oval=(group,x,y,z,w,h,d,material)=>{
+    const o=new THREE.Mesh(facet,material);o.scale.set(w,h,d);o.position.set(x,y,z);group.add(o);return o;
+  };
+  // Vertical coordinates are relative to the monster centre at 1.35 m.
+  oval(body,0,.87,-.08,.38,.35,.31,shell);
+  oval(body,0,.38,0,.46,.34,.24,shell);
+  oval(body,0,.42,-.215,.135,.18,.08,ember);
+  oval(body,0,.43,-.27,.06,.09,.045,core);
+  oval(body,0,-.32,0,.23,.13,.14,bone);
+  segment(body,[0,-.35,0],[0,.7,.05],.11,shell,.08);
+  const limbs=[];
+  for(const side of[-1,1]){
+    const eye=oval(body,side*.135,.87,-.35,.12,.055,.036,core);eye.rotation.z=side*.32;
+    segment(body,[side*.21,1.03,-.08],[side*.39,1.43,.06],.135,shell,.007);
+    segment(body,[side*.35,1.34,.03],[side*.39,1.43,.06],.04,ember,.005);
+    segment(body,[side*.02,.68,.15],[side*.46,.42,.1],.04,ember,.018);
+    for(let i=0;i<3;i++)segment(body,[side*.06,.09+.1*i,-.12],[side*(.24+.045*i),.25+.105*i,-.13],.039,bone);
+    const arm=new THREE.Group(),leg=new THREE.Group();body.add(arm,leg);
+    arm.position.set(side*.44,.48,0);leg.position.set(side*.13,-.33,0);
+    oval(arm,0,0,0,.145,.135,.16,shell);
+    oval(arm,0,.05,0,.15,.046,.165,ember);
+    segment(arm,[0,0,0],[side*.23,-.81,.19],.08,shell);
+    segment(arm,[side*.23,-.81,.19],[side*.37,-1.34,-.26],.074,bone);
+    oval(arm,side*.37,-1.36,-.27,.135,.115,.095,shell);
+    for(let j=-1;j<=1;j++)segment(arm,[side*.37+j*.065,-1.4,-.28],[side*.34+j*.13,-1.73+Math.abs(j)*.1,-.4],.033,shell,.004);
+    segment(leg,[0,0,0],[side*.16,-.43,-.15],.078,shell);
+    segment(leg,[side*.16,-.43,-.15],[side*.2,-.95,.02],.052,bone);
+    oval(leg,side*.2,-.95,-.06,.095,.064,.19,shell);
+    limbs.push({arm,leg,side});
+  }
+  function pose(monster,time,frozen){
+    root.rotation.y=-monster.heading*Math.PI/180;
+    ember.color.setHex(frozen?0x4acfff:0xff541c);
+    core.color.setHex(frozen?0xe6ffff:0xffe589);
+    body.position.y=frozen?0:.022*Math.sin(time*6);
+    for(const {arm,leg,side} of limbs){
+      const step=frozen||!monster.moving?0:side*Math.sin(time*6);
+      leg.rotation.x=step*.21;arm.rotation.x=.13-step*.15;
+    }
+  }
+  return {root,pose};
+}
+
+function createIce(){
+  const root=new THREE.Group();
+  const shell=new THREE.Mesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshBasicMaterial({
+    color:0x6ddcff,transparent:true,opacity:.28,depthWrite:false,toneMapped:false
+  }));
+  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(shell.geometry),
+    new THREE.LineBasicMaterial({color:0xceffff,transparent:true,opacity:.94,depthWrite:false,toneMapped:false}));
+  const crystals=new THREE.InstancedMesh(new THREE.OctahedronGeometry(1),new THREE.MeshStandardMaterial({
+    color:0x85edff,emissive:0x217fa8,roughness:.23,flatShading:true
+  }),12);
+  const dummy=new THREE.Object3D();
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6;
+    dummy.position.set(Math.cos(a)*.71,-.6,Math.sin(a)*.71);
+    dummy.scale.set(.1,.22+.09*(i%3),.1);dummy.rotation.set(Math.sin(a)*.42,0,-Math.cos(a)*.42);
+    dummy.updateMatrix();crystals.setMatrixAt(i,dummy.matrix);
+  }
+  root.add(shell,edges,crystals);root.visible=false;return root;
+}
+
+function frostBorder(){
+  const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=576;
+  const ctx=canvas.getContext('2d'),random=seeded(129);
+  const gradient=ctx.createRadialGradient(512,288,0,512,288,590);
+  gradient.addColorStop(.4,'#00beff00');gradient.addColorStop(.8,'#009ad161');gradient.addColorStop(1,'#a7faffec');
+  ctx.fillStyle=gradient;ctx.fillRect(0,0,1024,576);
+  ctx.strokeStyle='#deffff';
+  for(let i=0;i<100;i++){
+    ctx.globalAlpha=.19+random()*.56;
+    const edge=i%2;
+    snowflake(ctx,edge?random()*1024:(i%4===0?0:1024),edge?(i%4===1?0:576):random()*576,8+random()*37);
+  }
+  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;
+  const border=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({
+    map,transparent:true,depthWrite:false,fog:false,toneMapped:false
+  }));
+  border.position.z=-.06;border.renderOrder=5;
+  return border;
 }
 
 export class RoomScene{
@@ -247,6 +368,90 @@ export class RoomScene{
     const shadow=new THREE.Mesh(this.monsterShadowGeometry,this.monsterShadowMaterial);shadow.rotation.x=-Math.PI/2;
     this.scene.add(sprite,shadow);const pair={sprite,shadow};this.monsterPool.push(pair);return pair;
   }
+  buildOnline(){
+    const world=new THREE.Group(),view=new THREE.Group(),hunter=createHunter();
+    const shadow=new THREE.Mesh(this.monsterShadowGeometry,this.monsterShadowMaterial);
+    shadow.rotation.x=-Math.PI/2;
+    const ice={duck:createIce(),monster:createIce()};
+    world.add(hunter.root,shadow,ice.duck,ice.monster);
+    const beam=new THREE.Group();
+    for(const [radius,color,opacity] of [[.022,0xf0ffff,1],[.082,0x38dfff,.37]]){
+      const material=new THREE.MeshBasicMaterial({color,transparent:true,depthWrite:false,opacity,toneMapped:false});
+      beam.add(new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,1,8),material));
+    }
+    world.add(beam);
+    const border=frostBorder(),claws=[];
+    const dark=new THREE.MeshStandardMaterial({color:0x24171b,roughness:.54});
+    const tips=new THREE.MeshBasicMaterial({color:0xff622d,toneMapped:false});
+    for(const side of [-1,1]){
+      const claw=new THREE.Group();
+      for(let i=0;i<3;i++){
+        const x=side*i*.041,y=.04*Math.sin(i*1.4);
+        const joint=[x,y+.068,-.025];
+        segment(claw,[x-side*.012,-.06,.04],joint,.025,dark,.016);
+        segment(claw,joint,[x-side*.021,y+.107,-.07],.015,tips,.002);
+      }
+      view.add(claw);claws.push({side,claw});
+    }
+    view.add(border);this.scene.add(world,this.camera);this.camera.add(view);
+    this.iceBox={
+      body:new THREE.MeshBasicMaterial({map:powerBoxTexture(true),toneMapped:false,transparent:true,depthWrite:false}),
+      ribbon:new THREE.MeshBasicMaterial({color:0x75efff,toneMapped:false,transparent:true,depthWrite:false}),
+      halo:new THREE.MeshBasicMaterial({color:0x5defff,transparent:true,opacity:.86,depthWrite:false,side:THREE.DoubleSide,toneMapped:false})
+    };
+    this.onlineFX={world,view,hunter,shadow,ice,beam,border,claws,tips,
+      a:new THREE.Vector3(),b:new THREE.Vector3(),axis:new THREE.Vector3(0,1,0)};
+  }
+  updateOnline(state,intro){
+    const online=!intro&&state.online;
+    if(!this.onlineFX&&!online)return;
+    if(!this.onlineFX)this.buildOnline();
+    const {world,view,hunter,shadow,ice,beam,border,claws,tips,a,b,axis}=this.onlineFX;
+    world.visible=view.visible=Boolean(online);
+    if(!online)return;
+    const {monster,role,frozen}=online,p=state.player,time=state.elapsed??0;
+    const first=role==='monster',viewer=first?monster:p,other=first?p:monster;
+    const ox=this.origin.x,oz=this.origin.z;
+    const sight=Math.hypot(p.x-monster.x,p.z-monster.z)<60&&clearSight(viewer,other,state.maze.layout.walls);
+    this.duck.root.visible=this.shadow.visible=!first||sight;
+    hunter.root.visible=shadow.visible=!first&&sight;
+    hunter.root.position.set(monster.x-ox,monster.y,monster.z-oz);
+    hunter.pose(monster,time,frozen.monster>0);
+    shadow.position.set(monster.x-ox,.015,monster.z-oz);
+    ice.duck.visible=frozen.duck>0&&this.duck.root.visible;
+    ice.monster.visible=frozen.monster>0&&hunter.root.visible;
+    ice.duck.position.copy(this.duck.root.position);ice.duck.position.y+=.09;
+    ice.duck.scale.set(.56,.48,.51);
+    ice.monster.position.copy(hunter.root.position);ice.monster.scale.set(1.23,1.82,1.12);
+    const tan=Math.tan(this.camera.fov*Math.PI/360);
+    border.visible=frozen[role]>0;
+    border.scale.set(.12*tan*this.camera.aspect,.12*tan,1);
+    border.material.opacity=Math.min(1,frozen[role]*3);
+    tips.color.setHex(frozen.monster>0?0x9eeaff:online.canCast?0x51faff:0xff622d);
+    for(const {claw,side} of claws){
+      claw.visible=first;
+      const sway=monster.moving&&!frozen.monster&&!this.reducedMotion ? .012*Math.sin(time*8+side) : 0;
+      claw.position.set(side*.53*tan*this.camera.aspect*.80,-.54*tan+sway,-.5);
+      claw.rotation.z=side*.17;
+    }
+    // A short bolt at the start of the five-second immobilization. Neither the
+    // beam nor the ice is ever drawn through a closed wall or around a corner.
+    const seconds=Math.max(frozen.duck,frozen.monster);
+    beam.visible=sight&&seconds>4.48;
+    if(beam.visible){
+      a.copy(this.duck.root.position);a.y+=.14;
+      b.copy(hunter.root.position);b.y+=.38;
+      if(first){
+        // Offset the camera-side endpoint, so the line does not fill the eye.
+        b.set(.21,-.14,-.49).applyQuaternion(this.camera.quaternion).add(this.camera.position);
+      }
+      beam.position.lerpVectors(a,b,.5);
+      const length=b.sub(a).length();
+      beam.quaternion.setFromUnitVectors(axis,b.normalize());
+      const width=Math.max(.05,(seconds-4.48)/.52);
+      beam.scale.set(width,length,width);
+    }
+  }
   boxVisual(index){
     if(this.boxPool[index])return this.boxPool[index];
     const root=new THREE.Group(),body=new THREE.Group();root.add(body);
@@ -255,17 +460,21 @@ export class RoomScene{
       const band=new THREE.Mesh(this.cube,this.boxMaterials.ribbon);band.scale.set(axis==='x'?.73:.09,.025,axis==='z'?.73:.09);band.position.y=.355;body.add(band);
     }
     const halo=new THREE.Mesh(this.boxHaloGeometry,this.boxMaterials.halo);halo.rotation.x=-Math.PI/2;halo.position.y=-.39;root.add(halo);
-    this.scene.add(root);const visual={root,body,halo};this.boxPool.push(visual);return visual;
+    this.scene.add(root);const visual={root,body,halo,box};this.boxPool.push(visual);return visual;
   }
   updateActors(state,intro){
     const monsters=state.monsters??(state.monster?[state.monster]:[]),boxes=state.boxes??[];
     const time=state.elapsed??0,ox=this.origin.x,oz=this.origin.z;
+    const online=!intro&&state.online;
+    const viewer=online?.role==='monster'?online.monster:state.player;
+    const visible=point=>!online||(Math.hypot(point.x-viewer.x,point.z-viewer.z)<55&&clearSight(viewer,point,state.maze.layout.walls));
     const power=state.power?.remaining>0?state.power.type:null;
     this.monsterMaterial.color.set(power==='freeze'?0x8ce5fa:power==='slow'?0xc6a1ed:0xb8b29a);
     for(let i=0;i<monsters.length;i++){
       const monster=monsters[i],visual=this.monsterVisual(i),animation=power==='freeze'?0:time;
       const jitter=monster.stage==='chasing'?Math.sin(animation*34+i)*.022:0;
-      visual.sprite.visible=visual.shadow.visible=!intro;
+      const nearby=online?.role==='monster'&&Math.hypot(viewer.x-monster.x,viewer.z-monster.z)<.85;
+      visual.sprite.visible=visual.shadow.visible=!intro&&!nearby&&visible(monster);
       visual.sprite.position.set(monster.x-ox+jitter,1.36+Math.sin(animation*10+i)*.035,monster.z-oz);
       visual.sprite.scale.x=2.05+Math.sin(animation*9+i)*.045;
       visual.shadow.position.set(monster.x-ox,.015,monster.z-oz);
@@ -274,9 +483,14 @@ export class RoomScene{
     // Keep two spare actors for wave transitions, releasing scene references
     // after a reset instead of retaining the largest wave forever.
     while(this.monsterPool.length>monsters.length+2){const visual=this.monsterPool.pop();this.scene.remove(visual.sprite,visual.shadow);}
+    // Once armed, see the opponent through pickups that cannot be collected.
+    if(online)this.iceBox.body.opacity=this.iceBox.ribbon.opacity=online.charges[online.role] ? .18 : 1;
     for(let i=0;i<boxes.length;i++){
       const box=boxes[i],visual=this.boxVisual(i),phase=time*1.3+i*.7;
-      visual.root.visible=!intro;visual.root.userData.boxId=box.id;
+      visual.root.visible=!intro&&visible(box);visual.root.userData.boxId=box.id;
+      const materials=online?this.iceBox:this.boxMaterials;
+      visual.box.material=materials.body;visual.halo.material=materials.halo;
+      visual.body.children[1].material=visual.body.children[2].material=materials.ribbon;
       visual.root.position.set(box.x-ox,box.y+Math.sin(phase)*.05,box.z-oz);
       visual.body.rotation.y=time*.65+i*.8;visual.body.rotation.z=Math.sin(phase*.8)*.045;
       visual.halo.scale.setScalar(1+Math.sin(phase*1.5)*.08);
@@ -301,11 +515,15 @@ export class RoomScene{
     if(this.navigationId!==(layout.navigationId??layout.id))this.buildSigns(layout);
     this.updateExit(layout);
     const p=state.player,flight=state.flight,ox=this.origin.x,oz=this.origin.z;
-    this.signGroup.visible=!intro;
+    const first=!intro&&state.online?.role==='monster',viewer=first?state.online.monster:p;
+    const role=intro?'intro':state.online?.role??'solo';
+    if(role!==this.role){this.role=role;this.started=false;}
+    this.duck.root.visible=this.shadow.visible=true;
+    this.signGroup.visible=!intro&&!first;
     if(this.exitGroup){
       // Standard depth-tested meshes keep the distant exit behind room walls.
       // Fog and this local visibility limit prevent a beacon at the starting room.
-      this.exitGroup.visible=!intro&&this.exitInLayout&&Math.hypot(p.x-layout.exit.x,p.z-layout.exit.z)<60;
+      this.exitGroup.visible=!intro&&this.exitInLayout&&Math.hypot(viewer.x-layout.exit.x,viewer.z-layout.exit.z)<60;
       this.signMaterials.frame.emissiveIntensity=state.mode==='won'?1.25:.7;
       this.signMaterials.threshold.opacity=state.mode==='won'?.38:.21;
     }
@@ -317,11 +535,22 @@ export class RoomScene{
       this.duck.root.position.y+=Math.sin(time*.9)*.015;
       this.camera.position.set(1.65,1.1,-1.4);this.camera.lookAt(.4,.65,-4.1);
       this.shadow.position.set(1.15,.013,-3.8);this.started=false;
+    }else if(first){
+      // The server's monster coordinates and heading are already interpolated.
+      // Keeping the camera at the collision centre also prevents corner peeking.
+      this.duck.root.position.set(p.x-ox,p.y,p.z-oz);this.duck.update(flight,p.y);
+      this.shadow.position.set(p.x-ox,.013,p.z-oz);this.shadow.material.opacity=Math.max(.25,1-p.y*.2);
+      const heading=viewer.heading*Math.PI/180;
+      this.camera.position.set(viewer.x-ox,viewer.y+.25,viewer.z-oz);
+      this.lookTarget.copy(this.camera.position);
+      this.lookTarget.x+=Math.sin(heading);this.lookTarget.z-=Math.cos(heading);this.lookTarget.y-=.047;
+      this.camera.lookAt(this.lookTarget);
     }else{
       this.duck.root.position.set(p.x-ox,p.y,p.z-oz);this.duck.update(flight,p.y);
       const heading=flight.heading*Math.PI/180;
       let distance=3.8;
       while(distance>.55&&!clearSight(p,{x:p.x-Math.sin(heading)*distance,z:p.z+Math.cos(heading)*distance},layout.walls))distance-=.25;
+      if(state.online&&distance<=.55)distance=Math.min(distance,DUCK.radius*.75);
       this.followPosition.set(p.x-ox-Math.sin(heading)*distance,Math.min(ROOMS.ceiling-.3,p.y+.95),p.z-oz+Math.cos(heading)*distance);
       this.lookTarget.set(p.x-ox+Math.sin(heading)*2,Math.max(.55,p.y+.1),p.z-oz-Math.cos(heading)*2);
       if(!this.started){this.camera.position.copy(this.followPosition);this.started=true;}
@@ -333,14 +562,17 @@ export class RoomScene{
     const remaining=state.impact?.remaining??0,progress=1-remaining/(state.impact?.duration||.55);
     this.impact.visible=!intro&&remaining>0;
     if(this.impact.visible){
-      this.impact.position.set(p.x-ox,p.y+.45,p.z-oz);
+      if(first){
+        this.impact.position.set(0,-.17,-.92).applyQuaternion(this.camera.quaternion).add(this.camera.position);
+      }else this.impact.position.set(p.x-ox,p.y+.45,p.z-oz);
       this.impactRing.scale.setScalar(1+progress*2.4);this.impactMaterial.opacity=(1-progress)*.9;
       this.impactStars.forEach((spark,i)=>{const angle=i*Math.PI/3+progress*1.1,radius=.32+progress*.5;spark.position.set(Math.cos(angle)*radius,.1+Math.sin(progress*Math.PI)*.16,Math.sin(angle)*radius);spark.rotation.set(progress*3,angle,Math.PI/4);});
       if(!this.reducedMotion){const shake=Math.sin(progress*34)*(1-progress)*.035;this.camera.position.x+=shake;this.camera.position.y+=Math.cos(progress*27)*(1-progress)*.018;}
     }
-    const px=intro?0:p.x,pz=intro?0:p.z;
+    const px=intro?0:viewer.x,pz=intro?0:viewer.z;
     const anchorX=Math.round(px/ROOMS.cellSize)*ROOMS.cellSize,anchorZ=Math.round(pz/ROOMS.cellSize)*ROOMS.cellSize;
     this.localLights.forEach((light,i)=>{light.position.set(anchorX-ox+(i%2?4.3:-4.3),ROOMS.ceiling-.2,anchorZ-oz+(i<2?-4.3:4.3));light.intensity=22*(1+Math.sin(time*11.7+i*5)*.025);});
+    this.updateOnline(state,intro);
     this.updateActors(state,intro);
     this.renderer.render(this.scene,this.camera);
   }

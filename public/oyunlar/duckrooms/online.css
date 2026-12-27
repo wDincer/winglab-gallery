@@ -1,0 +1,156 @@
+#game:focus { outline: none; }
+button { touch-action: manipulation; }
+#intro .intro-content { width: min(370px, 86vw); top: 50%; transform: translateY(-50%); }
+#intro h1 { font-size: clamp(68px, min(7.75vw, 11vh), 108px); letter-spacing: -.065em; margin: 23px 0; }
+#intro .rules { margin: 20px 0 24px; gap: 23px; }
+#intro .rules>div { padding-right: 23px; }
+#intro .rules>div:last-child { padding-right: 0; }
+#intro .rules small { color: #cacbb1; font-size: 9px; }
+#intro .intro-note { font: 12px Arial, sans-serif; color: #c5c7ad; margin-top: 16px; }
+.choose-source { border: 1px solid #e8e9cb48; background: #15190de6; padding: 4px; display: flex; gap: 3px; margin-bottom: 13px; }
+.choose-source button { width: 50%; display: flex; gap: 8px; align-items: center; justify-content: center; padding: 8px; background: transparent; color: #c1c3a6; font-size: 13px; }
+.choose-source button[aria-pressed=true] { color: #f6f9db; background: #393e2c; }
+.choose-source svg,.play-mode svg { stroke: currentColor; stroke-width: 1.6; fill: none; width: 18px; }
+.play-mode { width: 100%; padding: 14px 20px; text-align: left; border: 1px solid #eef2cc66; background: #10150ce6; font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 16px; transition: transform .18s, background .18s; }
+.play-mode svg { width: 26px; }
+.play-mode small { font-size: 12px; opacity: .78; display: block; font-weight: 400; margin-top: 4px; }
+.play-mode b { margin-left: auto; font-size: 24px; font-weight: 400; }
+.play-mode+.play-mode { margin-top: 10px; }
+#choose-online { background: var(--acid); color: #191d0d; }
+.play-mode:hover { transform: translateX(4px); background: #313724; }
+#choose-online:hover { background: #f4ffab; }
+#queue h2 { font-size: clamp(36px,4.4vw,56px); font-weight: 500; letter-spacing: -.055em; margin: 20px 0 14px; color: var(--acid); }
+#queue p { color: #dcdfc1; font-size: 16px; line-height: 1.5; }
+#seats { background: #131809cb; border: 1px solid var(--line); margin: 24px 0 16px; padding: 0 15px; }
+#seats>div { display: flex; gap: 12px; align-items: center; padding: 18px 0; }
+#seats>div+div { border-top: 1px solid var(--line); }
+#seats small { margin-left: auto; color: #c2c4a3; }
+#seats i { width: 10px; height: 10px; border-radius: 50%; background: var(--acid); }
+#seats>div+div i { background: transparent; border: 2px solid #eef9c650; border-top-color: #fcffe2; animation: seek 1s linear infinite; }
+@keyframes seek { to { transform: rotate(360deg); } }
+#cancel-online { width: 100%; font-size: 14px; min-height: 46px; }
+.online #help-intro { visibility: hidden; }
+.online .local-tag { color: var(--acid); }
+.online .mission .eyebrow { color: var(--acid); font-size: 12px; }
+.monster .mission .eyebrow,.monster .local-tag { color: #ffad8b; }
+.monster .local-tag i { background: #ffab7b; }
+.monster .height-track { visibility: hidden; }
+#leave { width: auto; padding: 0 15px; font-size: 13px; background: #151709bb; }
+#start-clock { display: grid; place-content: center; text-align: center; position: absolute; inset: 0; background: #0d140ad9; z-index: 8; }
+#count-role { color: var(--acid); font: 600 15px monospace; letter-spacing: 2px; }
+.monster #count-role { color: #ff995e; }
+#seconds { font-size: 110px; font-weight: 500; }
+#count-goal { margin: 0; max-width: min(88vw,410px); font-size: 18px; line-height: 1.55; }
+#freeze-kit { position: absolute; left: 50%; bottom: 65px; transform: translateX(-50%); }
+#cast { display: flex; align-items: center; gap: 13px; padding: 12px 17px; background: #111c1deb; color: #d3e8e3; border: 1px solid #bcf5ff4f; min-width: 223px; text-align: left; font-size: 16px; font-weight: 600; }
+#cast:disabled { cursor: default; }
+#cast svg { width: 30px; height: 30px; }
+#cast b { font: 12px monospace; margin-left: 4px; }
+#cast small { display: block; font-size: 12px; margin-top: 3px; font-weight: 400; opacity: .85; }
+#cast kbd { margin-left: auto; font: 13px monospace; border: 1px solid currentColor; padding: 4px 7px; }
+#cast.charged { color: #9cecff; border-color: currentColor; }
+.locked #cast { background: #a6efff; color: #12212b; border-color: #cdffff; box-shadow: 0 0 32px #54dbff50; }
+#crosshair { width: 16px; height: 16px; border: 1.5px solid #fcfff5ca; border-radius: 50%; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); box-shadow: 0 1px 3px #121a12bb; }
+.locked #crosshair { width: 28px; height: 28px; border: 2px solid #8fffea; box-shadow: 0 0 0 5px #7cfcf12b; }
+#immobile { width: 220px; position: absolute; left: 50%; top: 32%; transform: translateX(-50%); padding: 12px 16px; background: #071a27e8; color: #a5f4ff; font: 13px monospace; border: 1px solid #87dfff91; }
+#immobile b { float: right; }
+#immobile div { height: 4px; background: #fff3; margin-top: 9px; }
+#immobile i { height: 100%; display: block; background: currentColor; }
+.stunned:not(.frozen) #immobile { color: #ffb784; border-color: #ff8a51; background: #29190fdb; }
+.stunned:not(.frozen) #world { filter: blur(3px) saturate(.5); }
+.frozen .chase-status,.stunned .chase-status { visibility: hidden; }
+.online .threat-readout,.online .encounters { font-size: 10px; }
+.online #toast { top: 29%; }
+.online .chase-status { font-size: 11px; background: #111809dd; }
+.online .pilot-panel { width: 250px; }
+.online .mission { text-shadow: 0 2px 6px #131504; }
+.online .keyboard-hint { gap: 6px; }
+.online .keyboard-hint kbd { white-space: nowrap; }
+.online .keyboard-hint span { font-size: 10px; }
+#modal-copy { overflow-wrap: anywhere; }
+@media(max-height:780px) {
+  #intro .intro-content { width: min(335px,86vw); }
+  #intro h1 { font-size: min(9.4vh,19vw); margin: 14px 0; }
+  #intro .intro-sub { font-size: 17px; margin: 0; }
+  #intro .rules { margin: 16px 0; }
+  #intro .rules b { font-size: 23px; }
+  #intro .rules small { font-size: 8px; }
+  .play-mode { padding: 11px 16px; font-size: 16px; }
+  #intro .intro-note { margin-top: 11px; }
+}
+@media(max-width:1000px) {
+  .online .mission { left: 24px; top: 94px; }
+  .online .mission>strong { font-size: 19px; margin: 7px 0 10px; }
+  .online .chase-status { top: 89px; letter-spacing: .6px; }
+  .online .bottom-hud { left: 22px; right: 22px; }
+  .online .pilot-panel { width: 205px; }
+  .online .keyboard-hint span { font-size: 8px; }
+}
+@media(max-width:760px) {
+  #intro h1 { font-size: min(20vw,10vh); }
+  #intro .rules { gap: 13px; }
+  #intro .rules>div { padding-right: 14px; }
+  #intro .rules small { font-size: 8px; }
+  #intro .intro-content { left: 7%; width: 86%; }
+  .online .mission { top: 78px; left: 17px; }
+  .online .mission .eyebrow { font-size: 10px; }
+  .online .chase-status { top: 174px; font-size: 10px; }
+  .online .run-actions { right: 17px; top: 78px; }
+  .online #toast { top: 231px; max-width: 88%; white-space: normal; }
+  .online .bottom-hud { bottom: 168px; left: 16px; right: 16px; }
+  .online .pilot-panel { width: min(48vw,190px); }
+  .online #keyboard-hint,.online #monster-hint { display: none; }
+  #immobile { top: 32%; }
+  #freeze-kit { bottom: 100px; }
+  #cast { padding: 8px 15px; justify-content: center; font-size: 14px; }
+  #cast kbd { display: none; }
+  .monster #touch-controls button { flex: 1; }
+  .monster #touch-up { order: 1; }
+  .monster #touch-down { order: 2; }
+  .monster [data-hold=ArrowRight] { order: 3; }
+  .online .flight-mode { max-width: 140px; }
+}
+@media(max-height:665px) {
+  #intro .intro-content { top: 76px; transform: none; max-height: calc(100dvh - 142px); overflow-y: auto; padding: 4px; }
+  #intro .rules,#intro .intro-note { display: none; }
+  #intro h1 { font-size: min(9vh,19vw); margin: 10px 0; }
+  #intro .intro-sub { margin-bottom: 12px; }
+  .choose-source { margin-bottom: 10px; }
+  .play-mode { padding: 9px 14px; }
+  #immobile { top: 37%; }
+}
+@media(max-height:540px) {
+  .intro-bottom,#intro .intro-sub,#intro .eyebrow,#intro .scene-caption,.online .threat-readout,.online .flight-readout { display: none; }
+  #intro .intro-content { top: 62px; max-height: calc(100dvh - 68px); }
+  .play-mode { padding: 6px 10px; }
+  #intro h1 { font-size: 33px; }
+  #intro h1>span { display: inline; }
+  .online .mission { top: 70px; }
+  .online .mission>strong,.online .encounters { display: none; }
+  .online .chase-status { top: 66px; }
+  .online #toast { top: 116px; }
+  .online .bottom-hud { bottom: 98px; }
+  #freeze-kit { bottom: 96px; }
+  .online .run-actions { top: 63px; }
+}
+@media(pointer:coarse) and (min-width:761px) {
+  #touch-controls { position: absolute; display: flex; bottom: 40px; left: 22px; right: 22px; gap: 10px; }
+  #touch-controls button { flex: 1; height: 48px; background: #111b0bd9; border: 1px solid #cbdba54d; touch-action: none; font: 12px monospace; }
+  #touch-controls #touch-flap { color: #233014; background: var(--acid); flex: 1.6; }
+  .monster #touch-up { order: 1; }
+  .monster #touch-down { order: 2; }
+  .monster [data-hold=ArrowRight] { order: 3; }
+  .bottom-hud,.online .bottom-hud { bottom: 110px; }
+  #freeze-kit { bottom: 107px; }
+  #cast kbd,.keyboard-hint { display: none; }
+}
+@media(pointer:coarse) and (max-height:540px) {
+  #camera-view { height: 60px; }
+  #camera-status { display: none; }
+  .online .bottom-hud { bottom: 98px; }
+  .online .pilot-panel { width: min(26vw,190px); }
+  .pilot-header { font-size: 8px; letter-spacing: 0; padding: 8px; }
+  #freeze-kit { bottom: 96px; }
+  #cast { padding: 7px 12px; min-width: 190px; font-size: 14px; }
+  #cast small { font-size: 11px; }
+}

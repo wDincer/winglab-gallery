@@ -134,8 +134,8 @@ export function createRun({random=Math.random}={}){
   Object.defineProperty(state,'monster',{enumerable:true,get(){return nearestMonster(this);},set(value){this.monsters=value?[value]:[];}});
   syncPowerBoxes(state);return state;
 }
-function spawnMonsters(state){
-  const count=waveSize(state.escaped),cell=cellAt(state.player),minimum=Math.max(2,ROOMS.monsterSpawnMinRooms??2);
+function spawnMonsters(state,difficulty=state.escaped){
+  const count=waveSize(difficulty),cell=cellAt(state.player),minimum=Math.max(2,ROOMS.monsterSpawnMinRooms??2);
   const heading=state.flight.heading*Math.PI/180,maxDepth=minimum+Math.ceil(Math.sqrt(count))+3;
   const queue=[{...cell,depth:0}],visited=new Set([cell.x+','+cell.z]),candidates=[];
   // Graph distance keeps every spawn at least two real doorways away. The
@@ -166,7 +166,7 @@ function spawnMonsters(state){
     const near=pool.filter(candidate=>candidate.depth<=minDepth+1),choice=near[Math.floor(draw()*near.length)];
     const spawn={x:choice.x,z:choice.z};used.add(spawn.x+','+spawn.z);
     state.monsters.push({...cellCenter(spawn),id:state.encounter+'-'+index,stage:'emerging',seen:false,age:0,path:[],repath:0,
-      spawnCell:spawn,spawnRoomsAway:choice.depth,spawnAhead:choice.forward>.15,requestedAhead,speedMultiplier:monsterMultiplier(state.escaped)});
+      spawnCell:spawn,spawnRoomsAway:choice.depth,spawnAhead:choice.forward>.15,requestedAhead,speedMultiplier:monsterMultiplier(difficulty)});
   }
   state.encounter++;state.events.push('emerge');
 }
@@ -203,12 +203,8 @@ function sighting(state,monster){
   monster.seen=true;state.sightingRemaining=ROOMS.sightingSeconds;
   if(!state.events.includes('sighting'))state.events.push('sighting');
 }
-export function stepRun(state,input,dt){
-  state.events=[];
-  if(!input.active||input.paused||state.mode!=='playing'){stepEagle(state.flight,{active:false},0);return state;}
-  dt=clamp(Number.isFinite(dt)?dt:0,0,.1);if(dt===0)return state;
-  if(state.impact){state.impact.remaining=Math.max(0,state.impact.remaining-dt);if(state.impact.remaining===0)state.impact=null;}
-  const previous={...state.player},beforeHeading=state.flight.heading,wasFlying=state.flight.flying;
+function flyDuck(state,input,dt){
+  const beforeHeading=state.flight.heading;
   stepEagle(state.flight,input,dt);
   // Body input steers immediately; the original smoothed bank remains visible.
   // In particular, the duck stops yawing as soon as the player straightens up.
@@ -219,9 +215,22 @@ export function stepRun(state,input,dt){
   const maxAltitude=(ROOMS.maxCenter-ROOMS.floorCenter)/ROOMS.heightScale;
   if(state.flight.altitude>maxAltitude){state.flight.altitude=maxAltitude;state.flight.verticalSpeed=Math.min(0,state.flight.verticalSpeed);}
   state.player.y=worldHeight(state.flight.altitude);
+}
+function retreat(monster){
+  monster.stage='retreating';monster.retreatAge=0;monster.path=[];monster.repath=0;
+}
+export function stepRun(state,input,dt,{online=false,immobile=false}={}){
+  state.events=[];
+  if(!input.active||input.paused||state.mode!=='playing'){stepEagle(state.flight,{active:false},0);return state;}
+  dt=clamp(Number.isFinite(dt)?dt:0,0,.1);if(dt===0)return state;
+  if(state.impact){state.impact.remaining=Math.max(0,state.impact.remaining-dt);if(state.impact.remaining===0)state.impact=null;}
+  const previous={...state.player},wasFlying=state.flight.flying;
+  // A network freeze affects only the duck. The maze, chases and clock continue.
+  if(immobile)stepEagle(state.flight,{active:false},0);
+  else flyDuck(state,input,dt);
   state.maze.update(state.player);
   state.elapsed+=dt;state.safeUntil=Math.max(0,state.safeUntil-dt);state.sightingRemaining=Math.max(0,state.sightingRemaining-dt);
-  if(sweptWall(previous,state.player,state.flight,state.maze.layout.walls)){
+  if(!immobile&&sweptWall(previous,state.player,state.flight,state.maze.layout.walls)){
     bounceOffWall(state,previous,state.maze.layout.walls);
   }
   state.maze.update(state.player);
@@ -234,7 +243,7 @@ export function stepRun(state,input,dt){
   state.flight.x=state.player.x/ROOMS.flightScale;state.flight.distance=-state.player.z/ROOMS.flightScale;
   const room=cellAt(state.player);
   if(room.x!==state.room.x||room.z!==state.room.z){state.room=room;state.roomsEntered++;}
-  stepPowers(state,previous,dt);
+  if(!online)stepPowers(state,previous,dt);
   // Use the actual post-collision segment, so an exit beyond a wall cannot be
   // reached by the intended movement. Arrival takes priority over a pursuer.
   if(reachesExit(previous,state.player,state.exit)){
@@ -242,8 +251,8 @@ export function stepRun(state,input,dt){
     state.flight.speed=0;state.flight.verticalSpeed=0;state.flight.crashed=false;
     state.events.push('won');return state;
   }
-  const firstEncounterReady=state.encounter>0||state.travelled>=(ROOMS.firstEncounterDistance??45);
-  if(!state.monsters.length&&state.elapsed>=state.nextEncounter&&firstEncounterReady&&state.flight.flying)spawnMonsters(state);
+  const firstEncounterReady=online||state.encounter>0||state.travelled>=(ROOMS.firstEncounterDistance??45);
+  if(!state.monsters.length&&state.elapsed>=state.nextEncounter&&firstEncounterReady&&state.flight.flying)spawnMonsters(state,online?state.encounter:state.escaped);
   const active=state.monsters.filter(monster=>monster.stage!=='retreating'),chasing=active.some(monster=>monster.stage==='chasing');
   const effect=monsterPowerFactor(state);
   for(const monster of state.monsters)monster.age+=dt;
@@ -262,7 +271,7 @@ export function stepRun(state,input,dt){
       navigateMonster(state,monster,state.player,ROOMS.monsterSpeed*(monster.speedMultiplier??monsterMultiplier(state.escaped))*effect,dt);
     }
     if(state.chaseRemaining<=1e-8){
-      for(const monster of active){monster.stage='retreating';monster.retreatAge=0;monster.path=[];monster.repath=0;}
+      for(const monster of active)retreat(monster);
       state.escaped++;state.safeUntil=4;state.events.push('escaped');state.nextEncounter=state.elapsed+ROOMS.encounterCooldown;
     }
   }
@@ -273,6 +282,18 @@ export function stepRun(state,input,dt){
     }else{
       const range=rangeToMonster(state,monster);state.closest=Math.min(state.closest,range);
       if(range<=ROOMS.dangerRadius&&!hasMonsterShield(state)){
+        if(online){
+          if(!clearSight(monster,state.player,state.maze.layout.walls))continue;
+          // Helpers never decide a human match. One contact stuns the duck,
+          // then the helper leaves and the rest cannot chain another stun.
+          if(!immobile&&state.safeUntil<=0){state.events.push('stun');state.safeUntil=6;}
+          retreat(monster);
+          if(state.monsters.every(m=>m.stage==='retreating')){
+            state.chaseRemaining=0;
+            state.nextEncounter=state.elapsed+ROOMS.encounterCooldown;
+          }
+          continue;
+        }
         state.mode='lost';state.reason='monster';state.flight.crashed=true;
         if(!state.events.includes('caught'))state.events.push('caught');
       }

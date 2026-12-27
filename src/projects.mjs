@@ -91,12 +91,12 @@ export const projects = [
   },
   {
     slug: 'duckrooms', title: 'Duckrooms', team: 'Youngmaster', date: '2026-11-01', time: '11:50', mode: 'eagle', genre: 'Kaçış', image: 'duckrooms.png', accent: '#9c8d48',
-    summary: 'Bir kez havalan. Sarı odalardaki okları izle ve uzak çıkışa ulaş.',
-    description: 'İlk çırpıştan sonra havada kalan küçük ördekle Backrooms odalarında uç. Kolay dönüşler ve geniş geçitlerle ilerle; çıkmaz odası olmayan labirentte duvarlardaki ÇIKIŞ oklarını takip et. Başlangıçtan 576 metrelik yolun arkasındaki yeşil çıkışa ulaşınca kazanırsın. Canavar ilk bölümden sonra görünür; her kurtuluşta %10 hızlanır, her iki kurtuluşta sayıları bir artar. Her 10 odadan birindeki kutudan 15 saniyelik rastgele güç al. Canavar varken kutular ona karşı koruma sağlar; duvara çarpmak uçuşu bitirmez.',
-    vehicle: 'Sarı ördek', setting: 'Uzak çıkışlı Backrooms labirenti', objective: 'Okları takip ederek yeşil çıkışa ulaş; canavardan uzak dur.',
-    features: ['Tek kalkıştan sonra sürekli havada kalma', 'Kolay dönüşler ve geniş geçitler', 'Her odada en az iki çıkış', 'Gerçek geçitlere yönlendiren duvar okları', '576 metrelik yolun sonunda kazanma çıkışı', 'Her kurtuluşta %10 hızlı, her iki kurtuluşta bir fazla canavar', 'Doğuşlarda %60 ön taraf olasılığı', 'Her 10 odada bir, 15 saniyelik rastgele güç kutusu', 'Canavara karşı dondurma, yavaşlatma ve kalkan'],
-    keys: [['B / Boşluk', 'Kalkış / hızlan'], ['← →', 'Kolay yön değiştir'], ['↑ ↓', 'Yavaşla / alçal'], ['Esc', 'Duraklat / devam et']],
-    gesture: 'İki kolunu kaldırıp bir kez birlikte çırparak kalk. Sonrasında yere inmezsin. Dönmek istediğin kolunu indir; kollarını eşitleyince o yönde düz devam et. Duvarlardaki çıkış oklarını izle.'
+    summary: 'Sarı odalardan kaç veya çevrimiçi kovalamacada ördeğin peşine düş.',
+    description: 'Tek oyunculu modda ördekle havalan ve ÇIKIŞ oklarını izle. Çevrimiçi oyunda ilk oyuncu ördek olur ve ikinci oyuncuyu bekler. İkinci oyuncu canavarı yönetir. İki oyuncu da havada süzülen turkuaz kutuları toplayabilir.',
+    vehicle: 'Sarı ördek ve canavar', setting: 'Backrooms labirenti', objective: 'Ördek yeşil çıkışa ulaşırsa kazanır. Canavarı yönetiyorsan arada duvar yokken ördeğe 1 metre kadar yaklaşarak onu yakala.',
+    features: ['576 metrelik çıkış rotası ve duvar okları', 'Tek oyunculu modda her 10 odada bir 15 saniyelik rastgele güç', 'Çevrimiçi oyunda sayıları ve hızları artan yardımcı canavarlar ördeği yalnızca 2 saniye sersemletir.', 'Her turkuaz kutu tek kullanımlık güç verir. Rakibine dön ve arada duvar yokken en fazla 24 metreden F tuşuna veya Sabitle düğmesine bas. Rakibin 5 saniye hareket edemez.'],
+    keys: [['B / Boşluk', 'Ördekle havalan veya hızlan'], ['A / D', 'İki rolde de sola veya sağa dön'], ['W / S', 'Canavarla ileri veya geri git'], ['Q / E', 'Canavarla yana kay'], ['F', 'Rakibi 5 saniye sabitle']],
+    gesture: 'Ördekle kalkmak için iki kolunu kaldırıp birlikte çırp. Dönmek istediğin taraftaki kolunu indir. Kollarını eşitleyince düz uçarsın.'
   },
   {
     slug: 'uranus-gorevi', title: 'Uranüs Görevi', team: 'Tatlıpatatesler', date: '2026-11-01', time: '13:56', mode: 'airplane', genre: 'Uzay yolculuğu', image: 'uranus-gorevi.jpg', accent: '#6a79b8',

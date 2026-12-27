@@ -32,6 +32,18 @@ Nebula Wing ile aynı sunucuyu kullanan bu oyun kendi eşleştirme sırasına sa
 
 Çevrimiçi eşleştirme için `/api/gokbey/stream` akışını ve `/api/gokbey/input`, `/api/gokbey/leave` isteklerini aynı Node.js sürecine yönlendir. Kamera görüntüsü cihazda işlenir. Uçuşu, geçitleri, isabetleri ve sonucu sunucu hesaplar.
 
+## Duckrooms
+
+`/oyunlar/duckrooms/` sayfasında **Tek oyunculu** modda ördekle uç, ÇIKIŞ oklarını izle ve canavarlardan kaç. Her 10 odadan birinde 15 saniyelik rastgele güç veren bir kutu bulabilirsin.
+
+**Çok oyunculu** modda ilk oyuncu ördek olur ve ikinci oyuncuyu bekler. Ördek yeşil çıkışa ulaşırsa kazanır. İkinci oyuncu canavarı yönetir ve arada duvar yokken ördeğe 1 metre kadar yaklaşırsa kazanır. Dalgalar ilerledikçe yardımcı canavarlar hızlanır ve sayıları artar. Yardımcılar ördeği yalnızca 2 saniye sersemletir.
+
+İki oyuncu da havada süzülen turkuaz kutulardan tek kullanımlık dondurma gücü alabilir. Rakibine dön. Aranızda duvar yoksa ve mesafe en fazla 24 metreyse **F** tuşuyla veya **Sabitle** düğmesiyle rakibini 5 saniye hareketsiz bırakabilirsin.
+
+Ördek için **B** veya **Boşluk** ile kanat çırp. Canavar için **W / S** ile ileri veya geri git, **Q / E** ile yana kay. Her iki rolde de **A / D** ile dön.
+
+`/api/duck/stream` SSE akışını ve `/api/duck/input`, `/api/duck/leave` POST isteklerini aynı Node.js sürecine yönlendir. Kamera görüntüsü cihazda kalır. Oyuncular sunucuya yalnızca kontrol komutlarını gönderir.
+
 ## Docker Compose ile çalıştırma
 
 Docker Desktop veya Docker Engine ve Compose kurulu olmalıdır. Bu klasörde:
@@ -114,7 +126,7 @@ npm test
 
 Amazon Tukan'ın galeri kopyasında iki çırpışta kalkış, çırpış başına 50 metre yükseliş ve 480 çikolatanın üç boyutlu dağılımı bulunur. Çikolata toplama yarıçapı 30 metredir; yakın geçişler de toplama sayılır. Kalkışın iki çırpışı 100 metre yükseliş sağlar; sonraki çırpışlar 50 metre ekler ve kısa aralıklarla yapılan çırpışlar birikir. Yükseliş 1200 metre tavanında durur. `collect`, galeri kopyalarını özgün klasörlerden yeniden oluşturduğu için bu değişiklikleri üzerine yazar; normal geliştirme ve dağıtımda yalnızca `build` kullanılır. Oyun dosyalarını değiştirirken `data/game-manifest.json` içindeki ilgili dosyaların boyut ve SHA-256 kayıtları da güncellenmelidir.
 
-Duckrooms'un galeri kopyasında ördek %10 büyütülmüştür; model ve kanat/gövde çarpışma ölçüleri aynı ölçeği kullanır. Canavarın yaklaşma, takip ve geri çekilme hızları %25 azaltılmıştır. Duvar veya sütuna çarpmak oyunu bitirmez: kısa bir çarpma efekti gösterilir, ördek 180° dönüp uçmaya devam eder. Canavarın bir metrelik yakalama alanı geçerlidir.
+Duckrooms'un galeri kopyasında ördek %10 büyütülmüştür. Model, kanat ve gövde çarpışma ölçüleri aynı ölçeği kullanır. Bilgisayarın yönettiği canavarların yaklaşma, takip ve geri çekilme hızları %25 azaltılmıştır. Ördek duvara veya sütuna çarpınca 180° döner ve uçmaya devam eder.
 
 ## Doğrulama
 

@@ -38,7 +38,7 @@ export function syncPowerBoxes(state){
   boxLayouts.set(state,{layout,collected:state.collectedBoxes,count:state.collectedBoxes.size});
   return boxes;
 }
-function sweptPickup(previous,player,box){
+export function sweptPickup(previous,player,box){
   const dx=player.x-previous.x,dy=player.y-previous.y,dz=player.z-previous.z;
   const lengthSquared=dx*dx+dy*dy+dz*dz;
   const t=lengthSquared?Math.max(0,Math.min(1,((box.x-previous.x)*dx+(box.y-previous.y)*dy+(box.z-previous.z)*dz)/lengthSquared)):0;
