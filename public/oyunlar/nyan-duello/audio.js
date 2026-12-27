@@ -2,6 +2,7 @@ export const NYAN_AUDIO_URLS=Object.freeze({
   music:'./assets/audio/background.mp3',
   hurt:'./assets/audio/hurt.mp3',
   hit:'./assets/audio/hit.mp3',
+  shadow:'./assets/audio/shadow-duktur.mp3',
   won:'./assets/audio/victory-tamek.mp3',
   lost:'./assets/audio/defeat-cokokrem.mp3',
   lostExtra:'./assets/audio/defeat-fah.mp3'
@@ -16,7 +17,8 @@ export class NyanAudio{
     this.createContext=createContext;this.createMedia=createMedia;this.fetchAudio=fetchAudio;this.onError=onError;this.onLossVideo=onLossVideo;
     this.context=null;this.contextIntent=null;this.buffers=new Map();this.loads=new Map();this.voices=new Set();
     this.enabled=true;this.running=false;this.hidden=false;this.unlocked=false;this.disposed=false;
-    this.generation=0;this.effectVersions={hurt:0,hit:0};this.outcome=null;this.music=null;this.result=null;this.resultEnded=null;
+    this.generation=0;this.effectVersions={hurt:0,hit:0,shadow:0};this.outcome=null;this.music=null;this.result=null;this.resultEnded=null;
+    this.lastShadowHp=10;this.finalShadow=false;
   }
   report(error){if(!this.disposed)try{this.onError(error);}catch{}}
   makeMedia(url,volume,loop=false){
@@ -35,12 +37,12 @@ export class NyanAudio{
       // Invoke resume and muted media play synchronously inside the gesture.
       if(this.enabled&&!this.hidden){this.setContextRunning(true);this.prime(this.music,'music');this.prime(this.result,'result');}
       this.sync();
-      this.load('hurt').catch(()=>{});this.load('hit').catch(()=>{});
+      for(const kind of ['hurt','hit','shadow'])this.load(kind).catch(()=>{});
     }catch(error){this.report(error);}
   }
   gates(){return this.enabled&&!this.hidden&&this.unlocked&&!this.disposed;}
   gameAudible(){return this.gates()&&this.running&&!this.outcome;}
-  resultAudible(){return this.gates()&&Boolean(this.outcome&&!this.outcome.completed);}
+  resultAudible(){return this.gates()&&!this.finalShadow&&Boolean(this.outcome&&!this.outcome.completed);}
   wanted(slot){return slot==='music'?this.gameAudible():this.resultAudible();}
   setContextRunning(running){
     if(!this.context||this.contextIntent===running)return;
@@ -83,10 +85,10 @@ export class NyanAudio{
   sync(){
     // A lethal hit retains its already started/requested meow on the result screen.
     const finalMeow=this.outcome?.kind==='lost'&&[...this.voices].some(voice=>voice.kind==='hurt');
-    this.setContextRunning(this.gates()&&(this.gameAudible()||finalMeow));
+    this.setContextRunning(this.gates()&&(this.gameAudible()||finalMeow||this.finalShadow));
     this.syncMedia(this.music,'music');this.syncMedia(this.result,'result');
   }
-  cancelPending(){this.effectVersions.hurt++;this.effectVersions.hit++;}
+  cancelPending(){this.effectVersions.hurt++;this.effectVersions.hit++;if(!this.finalShadow)this.effectVersions.shadow++;}
   setRunning(running){
     const next=Boolean(running);if(this.running===next)return;
     if(this.running&&!next)this.cancelPending();
@@ -118,18 +120,30 @@ export class NyanAudio{
   }
   playHurt(){return this.playEffect('hurt');}
   playHit(){return this.playEffect('hit');}
+  async playShadowDamage(cat,hp){
+    if(cat!=='shadow'||!Number.isInteger(hp)||hp<0||hp>=this.lastShadowHp||hp%2||!this.gameAudible())return false;
+    this.lastShadowHp=hp;
+    this.effectVersions.shadow++;
+    // The result event can arrive in the same frame as the last hit, before decoding finishes.
+    this.finalShadow=hp===0;
+    const generation=this.generation;
+    const started=await this.playEffect('shadow');
+    if(!started&&hp===0&&generation===this.generation){this.finalShadow=false;this.sync();}
+    return started;
+  }
   async playEffect(kind){
     if(!this.gameAudible())return false;
     const generation=this.generation,version=this.effectVersions[kind];
     let buffer;try{buffer=await this.load(kind);}catch{return false;}
     const retainedFinalMeow=kind==='hurt'&&this.outcome?.kind==='lost';
-    if(generation!==this.generation||version!==this.effectVersions[kind]||!this.gates()||(!this.gameAudible()&&!retainedFinalMeow))return false;
-    const siblings=[...this.voices].filter(voice=>voice.kind===kind),limit=kind==='hurt'?3:4;
+    const retainedShadow=kind==='shadow'&&this.finalShadow;
+    if(generation!==this.generation||version!==this.effectVersions[kind]||!this.gates()||(!this.gameAudible()&&!retainedFinalMeow&&!retainedShadow))return false;
+    const siblings=[...this.voices].filter(voice=>voice.kind===kind),limit=kind==='shadow'?1:kind==='hurt'?3:4;
     if(siblings.length>=limit)this.stopVoice(siblings[0]);
     const source=this.context.createBufferSource(),gain=this.context.createGain();
     source.buffer=buffer;gain.gain.value=kind==='hurt'?.75:.72;source.connect(gain);gain.connect(this.context.destination);
-    const voice={kind,source,gain};this.voices.add(voice);
-    source.onended=()=>{this.releaseVoice(voice);this.sync();};
+    const voice={kind,source,gain,retainedShadow};this.voices.add(voice);
+    source.onended=()=>{this.releaseVoice(voice);if(retainedShadow)this.finalShadow=false;this.sync();};
     const now=this.context.currentTime;
     if(kind==='hurt'){
       // Loop short recordings, but stop on the audio clock after exactly 3 s.
@@ -173,7 +187,7 @@ export class NyanAudio{
     if(this.disposed||!['won','lost'].includes(kind)||this.outcome)return;
     this.running=false;this.effectVersions.hit++;
     if(kind==='won')this.effectVersions.hurt++;
-    for(const voice of [...this.voices])if(kind==='won'||voice.kind!=='hurt')this.stopVoice(voice);
+    for(const voice of [...this.voices])if(!voice.retainedShadow&&(kind==='won'||voice.kind!=='hurt'))this.stopVoice(voice);
     this.pauseMedia(this.music,true);
     // Online, either player can win with either team's product.
     const jamWon=winningCat?winningCat==='nyan':kind==='won';
@@ -183,6 +197,7 @@ export class NyanAudio{
     this.prepareResult();this.sync();
   }
   reset(){
+    this.lastShadowHp=10;this.finalShadow=false;
     this.generation++;this.cancelPending();this.running=false;this.outcome=null;this.clearResultListener();
     for(const voice of [...this.voices])this.stopVoice(voice);
     this.pauseMedia(this.music,true);this.pauseMedia(this.result,true);this.sync();

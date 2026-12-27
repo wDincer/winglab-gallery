@@ -7,9 +7,9 @@ export function attachNyan(server, options) {
     createDuel, stepDuel, duelView,
     choice: { field: 'cat', options: ['nyan', 'shadow'] },
     actions: ['fire', 'flap'],
-    defaults: { handsTogether: false },
-    controls({ handsTogether }) {
-      return typeof handsTogether === 'boolean' ? { handsTogether } : null;
+    defaults: { handsTogether: false, vertical: 0 },
+    controls({ handsTogether, vertical = 0 }) {
+      return typeof handsTogether === 'boolean' && [-1, 0, 1].includes(vertical) ? { handsTogether, vertical } : null;
     }
   }, options);
 }

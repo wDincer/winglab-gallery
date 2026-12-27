@@ -1,9 +1,9 @@
-import {createDuelState,stepDuel,ClapGesture,ENEMY_MAX_HEALTH,PLAYER_MAX_HEALTH} from './duel.js?v=nyan-results-v1';
-import {stepEagle} from './eagle.js';
+import {createDuelState,stepDuel,ClapGesture,ENEMY_MAX_HEALTH,PLAYER_MAX_HEALTH} from './duel.js?v=nyan-hearts-v2';
+import {stepEagle} from './eagle.js?v=nyan-vertical-v1';
 import {PoseController} from './pose.js';
 import {createDuelScene} from './duel-scene.js?v=nyan-online-v1';
-import {joinOnline,interpolate} from './online-client.js';
-import {NyanAudio} from './audio.js?v=nyan-online-v1';
+import {joinOnline,interpolate} from './online-client.js?v=nyan-hearts-v2';
+import {NyanAudio} from './audio.js?v=nyan-hearts-v2';
 import {LossVideo} from './loss-video.js?v=nyan-loss-video-v1';
 import {LOSS_VIDEO_SOURCE} from './loss-video-config.js?v=nyan-loss-video-v1';
 
@@ -34,7 +34,7 @@ function selectSource(next){
   preferred=next;
   $('select-keys').setAttribute('aria-pressed',next==='keyboard');
   $('camera-start').setAttribute('aria-pressed',next==='camera');
-  $('input-note').textContent=next==='keyboard'?'B ile çırp, yön tuşlarıyla uç, Boşluk ile ateş et.':'Ellerini birleştirerek ateş et. Görüntün cihazında kalır.';
+  $('input-note').textContent=next==='keyboard'?'W ile yüksel, S ile alçal. B ile çırp, Boşluk ile ateş et.':'Ellerini birleştirerek ateş et. Görüntün cihazında kalır.';
 }
 function setAvatar(el,cat){
   el.className='avatar '+cat.color;
@@ -52,7 +52,7 @@ function showCats(){
   }
   $('enemy-marker').querySelector('span').textContent=caps(cats[other].name);
   document.querySelector('.weapon-status span').textContent=cats[mine].weapon;
-  hearts('player-health',state.health,online()?ENEMY_MAX_HEALTH:PLAYER_MAX_HEALTH);
+  hearts('player-health',state.health,PLAYER_MAX_HEALTH);
   hearts('enemy-health',state.enemy.health,ENEMY_MAX_HEALTH);
 }
 function stopCamera(){
@@ -89,7 +89,6 @@ function lobby(heading,info){
 function startOnline(){
   menu();
   phase='connecting';
-  state.health=ENEMY_MAX_HEALTH;
   document.body.classList.add('online');
   sounds.unlock();
   lobby('Bağlanıyor…','Çevrimiçi düello hazırlanıyor.');
@@ -107,7 +106,7 @@ function receive(message){
   if(type==='choose'){
     phase=type;
     $('pick-nyan').disabled=$('pick-shadow').disabled=false;
-    lobby('Kedini seç.','İlk sen geldin. Diğer kedi rakibinin olacak. İkiniz de beş canla başlayacaksınız.');
+    lobby('Kedini seç.','İlk sen geldin. Diğer kedi rakibinin olacak. İkiniz de 10 kalple başlayacaksınız.');
     $('pick-nyan').focus({preventScroll:true});
     return;
   }
@@ -159,15 +158,15 @@ function showEnd(outcome,detail){
     const winner=won?(state.cat||'nyan'):(state.enemy.cat||'shadow');
     const cat=cats[winner];
     $('result-title').textContent=won?'Tatlı zafer!':'Bir dahaki galaksi.';
-    $('result-description').textContent=online()?(won?'Rakibini beş kez vurdun.':'Rakibin beş isabetle düelloyu kazandı.'):
-      won?'Shadow Cat beş reçele dayanamadı. Gökkuşağı senin!':'Nyan Cat üç Çokokrem isabeti aldı. Yeniden uçmaya ne dersin?';
+    $('result-description').textContent=online()?(won?'Rakibini 10 kez vurdun.':'Rakibin 10 isabetle düelloyu kazandı.'):
+      won?'Shadow Cat 10 reçele dayanamadı. Gökkuşağı senin!':'Nyan Cat 10 kez vuruldu. Yeniden uçmaya ne dersin?';
     $('result-symbol').textContent=won?'✦':'✧';
     $('result-image').src='./assets/projectiles/'+cat.item+'.png';
     $('result-image').alt=cat.alt;
     $('result-overline').textContent=cat.team+' TAKIMI KAZANDI';
     sounds.finish(outcome,winner);
   }else{
-    sounds.reset();
+    if(draw)sounds.setRunning(false);else sounds.reset();
     $('result-title').textContent=draw?'Berabere!':outcome==='left'?'Rakibin ayrıldı.':'Bağlantı kesildi.';
     $('result-overline').textContent='ÇEVRİMİÇİ DÜELLO';
     $('result-description').textContent=detail||(draw?'İki kedi de son canını aynı anda kaybetti.':'Yeni bir rakip arayabilir veya ana menüye dönebilirsin.');
@@ -210,15 +209,15 @@ function resetInput(){connection?.input();keys.clear();queuedFlap=queuedFire=fal
 function updateSource(){
   $('source-switch').textContent=source==='camera'?'KLAVYE ↗':'KAMERA ↗';
   $('camera-title').textContent=source==='camera'?'PİLOT KAMERASI':'KLAVYE KONTROLÜ';
-  $('controls-hint').innerHTML=source==='camera'?'<span><kbd>↟</kbd> Kanat çırp</span><span><kbd>↔</kbd> Yönel</span><span><kbd>⋈</kbd> Elleri birleştir · ateş</span>':'<span><kbd>B</kbd> Kanat çırp</span><span><kbd>← →</kbd> Yönel</span><span><kbd>BOŞLUK</kbd> Ateş et</span>';
+  $('controls-hint').innerHTML=source==='camera'?'<span><kbd>↟</kbd> Kanat çırp</span><span><kbd>↔</kbd> Yönel</span><span><kbd>⋈</kbd> Elleri birleştir · ateş</span>':'<span><kbd>W S</kbd> Yüksel / alçal</span><span><kbd>← →</kbd> Dön</span><span><kbd>B</kbd> Çırp</span><span><kbd>BOŞLUK</kbd> Ateş et</span>';
   $('touch-controls').hidden=source==='camera'||state.status==='ready';
-  if(source==='keyboard'){$('camera-placeholder').hidden=false;$('camera-message').textContent='B · ÇIRP / BOŞLUK · ATEŞ';$('tracking-status').textContent='Klavye kontrolü aktif';$('camera-dot').classList.remove('active');}
+  if(source==='keyboard'){$('camera-placeholder').hidden=false;$('camera-message').textContent='W ↑  S ↓  ·  BOŞLUK ATEŞ';$('tracking-status').textContent='Klavye kontrolü aktif';$('camera-dot').classList.remove('active');}
 }
 function begin(){
   state=createDuelState();state.status='playing';manualPaused=false;view.reset();resetInput();
   $('intro').hidden=true;$('result').hidden=true;document.body.classList.add('playing');
   lossVideo.reset();sounds.reset();sounds.unlock();sounds.setHidden(document.hidden);sounds.setRunning(!document.hidden);
-  showCats();updateSource();toast(source==='camera'?'İKİ KOLUNU KALDIR VE ÇIRP':'KALKIŞ İÇİN B TUŞUNA BAS',4);
+  showCats();updateSource();toast(source==='camera'?'İKİ KOLUNU KALDIR VE ÇIRP':'W İLE YÜKSEL · S İLE ALÇAL',4);
 }
 async function startCamera(){
   if(loading)return;
@@ -296,14 +295,16 @@ function frame(now){
   const playing=inBattle(),trackingLost=source==='camera'&&!pose;
   const paused=playing&&!online()&&(manualPaused||trackingLost||document.hidden||$('help-dialog').open);
   if(paused&&!wasPaused)resetInput();
-  sounds.setHidden(document.hidden);sounds.setRunning(playing&&!paused);lossVideo.setHidden(document.hidden);
+  const finalFrame=phase==='result'&&state.events.some(ev=>['won','lost','draw'].includes(ev.type));
+  sounds.setHidden(document.hidden);sounds.setRunning((playing&&!paused)||finalFrame);lossVideo.setHidden(document.hidden);
   wasPaused=paused;
   let input={active:playing&&!paused,paused,angle:90,bank:0};
   if(source==='camera'&&pose)input={...input,...pose};
   else if(source==='keyboard'){
     const left=keys.has('ArrowLeft')||keys.has('KeyA'),right=keys.has('ArrowRight')||keys.has('KeyD');
     input.bank=(right?1:0)-(left?1:0);
-    input.angle=keys.has('ArrowDown')||keys.has('KeyS')?45:keys.has('ArrowUp')||keys.has('KeyW')?140:90;
+    input.vertical=Number(keys.has('KeyW'))-Number(keys.has('KeyS'));
+    input.angle=keys.has('ArrowDown')?45:keys.has('ArrowUp')?140:90;
     input.leftAngle=input.angle+(left?-25:right?25:0);input.rightAngle=input.angle+(right?-25:left?25:0);
   }
   input.flap=queuedFlap;input.fire=queuedFire;queuedFlap=queuedFire=false;
@@ -312,8 +313,8 @@ function frame(now){
   for(const ev of state.events){
     if(ev.type==='fire'){reticleUntil=now+150;toast(cats[state.cat||'nyan'].team+' YOLDA',.6);}
     if(ev.type==='flap')toast(!online()&&state.flight.flapCount===1?'TEK ÇIRPIŞ · KALKIŞ TAMAM':'GÜÇLÜ ÇIRPIŞ · YÜKSELİYORSUN',1.4);
-    if(ev.type==='player-hit'){play('hurt');flashUntil=now+280;toast(`İSABET ALDIN · ${state.health} CAN`,2);}
-    if(ev.type==='enemy-hit'){play('hit');toast(`TAM İSABET · ${state.hits} / ${ENEMY_MAX_HEALTH}`,2);}
+    if(ev.type==='player-hit'){play('hurt');void sounds.playShadowDamage(state.cat||'nyan',ev.hp);flashUntil=now+280;toast(`İSABET ALDIN · ${state.health} CAN`,2);}
+    if(ev.type==='enemy-hit'){play('hit');void sounds.playShadowDamage(state.enemy.cat||'shadow',ev.hp);toast(`TAM İSABET · ${state.hits} / ${ENEMY_MAX_HEALTH}`,2);}
     if(['won','lost','draw'].includes(ev.type))showEnd(ev.type);
   }
   const visible=view.render(previous?interpolate(previous,state,now):state,dt,paused);state.events=[];
@@ -326,11 +327,11 @@ function frame(now){
   if(!marker.hidden){marker.style.left=`${visible.enemyScreen.x}px`;marker.style.top=`${visible.enemyScreen.y}px`;marker.classList.toggle('locked',locked);}
   $('combat-notice').textContent=playing&&!paused?(online()?guidance():state.warning?'⚠ ÇOKOKREM GELİYOR · YÖN DEĞİŞTİR':''):'';
   if(now-lastHud>90){
-    lastHud=now;hearts('player-health',state.health,online()?ENEMY_MAX_HEALTH:PLAYER_MAX_HEALTH);hearts('enemy-health',state.enemy.health,ENEMY_MAX_HEALTH);
+    lastHud=now;hearts('player-health',state.health,PLAYER_MAX_HEALTH);hearts('enemy-health',state.enemy.health,ENEMY_MAX_HEALTH);
     $('timer').textContent=formatTime(state.time);$('altitude').innerHTML=`${Math.round(state.flight.altitude)}<small> M</small>`;$('speed').innerHTML=`${Math.round(state.flight.speed)}<small> KT</small>`;$('flaps').textContent=String(state.flight.flapCount).padStart(2,'0');
     $('altitude-bar').style.width=`${Math.min(100,state.flight.altitude/1.6)}%`;$('speed-bar').style.width=`${Math.min(100,state.flight.speed/2.4)}%`;
-    $('flight-mode').textContent=!state.flight.flying?'KALKIŞ BEKLİYOR':({flap:'GÜÇLÜ YÜKSELİŞ',glide:'DENGELİ SÜZÜLÜŞ',brake:'YAVAŞLAMA',dive:'DALIŞ'})[state.flight.band];
-    $('weapon-ready').textContent=state.cooldown>0?'YENİDEN HAZIRLANIYOR':!state.flight.flying?'ÖNCE KANAT ÇIRP':'ATIŞA HAZIR';$('ammo-light').classList.toggle('wait',state.cooldown>0||!state.flight.flying);
+    $('flight-mode').textContent=!state.flight.flying?'KALKIŞ BEKLİYOR':input.vertical>0?'YÜKSELİŞ':input.vertical<0?'ALÇALIŞ':({flap:'GÜÇLÜ YÜKSELİŞ',glide:'DENGELİ SÜZÜLÜŞ',brake:'YAVAŞLAMA',dive:'DALIŞ'})[state.flight.band];
+    $('weapon-ready').textContent=state.cooldown>0?'YENİDEN HAZIRLANIYOR':!state.flight.flying?(source==='keyboard'?'W VEYA B İLE KALK':'ÖNCE KANAT ÇIRP'):'ATIŞA HAZIR';$('ammo-light').classList.toggle('wait',state.cooldown>0||!state.flight.flying);
     const label={connecting:'BAĞLANIYOR',choose:'KEDİNİ SEÇ',waiting:'RAKİP BEKLENİYOR',selecting:'RAKİP SEÇİYOR',countdown:'GERİ SAYIM',playing:'ÇEVRİMİÇİ · 1’E 1',result:'DÜELLO BİTTİ',left:'RAKİP AYRILDI',error:'BAĞLANTI KESİLDİ'};
     $('game-status').textContent=online()?label[phase]:state.status==='ready'?'UÇUŞA HAZIR':paused?'DÜELLO DURAKLATILDI':playing?'DÜELLO AKTİF':state.status==='won'?'ZAFER SENİN':'DÜELLO BİTTİ';
     $('pause').textContent=online()?'AYRIL':manualPaused?'▶ DEVAM ET':'Ⅱ DURAKLAT';

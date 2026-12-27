@@ -3,7 +3,7 @@ export function joinOnline(receive) {
   const stream = new EventSource('/api/nyan/stream');
   let closed = false, token, seq = 0, fire = 0, flap = 0, inFlight = 0;
   let lastAck = performance.now(), lastFrame = 0, lastPost = 0, lastKey;
-  let controls = { angle: 90, leftAngle: 90, rightAngle: 90, bank: 0, handsTogether: false };
+  let controls = { angle: 90, leftAngle: 90, rightAngle: 90, bank: 0, handsTogether: false, vertical: 0 };
   const clock = setInterval(send, 40);
 
   function close(notify = true) {
@@ -64,8 +64,8 @@ export function joinOnline(receive) {
     },
     // Send only control values. Never forward video, pose landmarks or client positions.
     input(input = {}) {
-      const { angle = 90, leftAngle = angle, rightAngle = angle, bank = 0, handsTogether = false } = input;
-      controls = { angle, leftAngle, rightAngle, bank, handsTogether: !!handsTogether };
+      const { angle = 90, leftAngle = angle, rightAngle = angle, bank = 0, handsTogether = false, vertical = 0 } = input;
+      controls = { angle, leftAngle, rightAngle, bank, handsTogether: !!handsTogether, vertical };
       if (input.fire) fire++;
       if (input.flap) flap++;
       if (input.fire || input.flap) send();

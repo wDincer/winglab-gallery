@@ -41,9 +41,59 @@ function audiblePlays(plays){return plays.filter(play=>!play.muted).map(play=>pl
 test('Nyan uses local supplied result recordings and existing gameplay recordings',()=>{
   assert.deepEqual(NYAN_AUDIO_URLS,{
     music:'./assets/audio/background.mp3',hurt:'./assets/audio/hurt.mp3',hit:'./assets/audio/hit.mp3',
+    shadow:'./assets/audio/shadow-duktur.mp3',
     won:'./assets/audio/victory-tamek.mp3',lost:'./assets/audio/defeat-cokokrem.mp3',lostExtra:'./assets/audio/defeat-fah.mp3'
   });
   assert.equal(HURT_SECONDS,3);
+});
+
+test('only every second hit on Shadow restarts the recording, once per health threshold',async()=>{
+  const {audio,sources}=await start();
+  for(let hp=9;hp>=0;hp--){
+    assert.equal(await audio.playShadowDamage('nyan',hp),false);
+    assert.equal(await audio.playShadowDamage('shadow',hp),hp%2===0);
+    assert.equal(await audio.playShadowDamage('shadow',hp),false);
+    assert.equal(sources.length,Math.floor((10-hp)/2));
+    assert.ok(sources.slice(0,-1).every(source=>source.ended));
+    if(sources.length)assert.equal(sources.at(-1).ended,false);
+  }
+  audio.reset();audio.setRunning(true);
+  assert.equal(sources.at(-1).ended,true);
+  assert.equal(await audio.playShadowDamage('shadow',8),true);
+});
+
+test('both online players hear the last Shadow clip before the result track, even with a delayed decode',async()=>{
+  for(const outcome of ['won','lost','draw']){
+    let resolve;
+    const download=new Promise(res=>{resolve=res;});
+    const {audio,context,sources,media}=await start({fetchAudio:()=>download});
+    const final=audio.playShadowDamage('shadow',0);
+    if(outcome==='draw')audio.setRunning(false);else audio.finish(outcome,'nyan');
+    assert.equal(media[1].paused,true);
+    resolve({ok:true,arrayBuffer:async()=>new ArrayBuffer(8)});
+    assert.equal(await final,true);
+    assert.equal(context.state,'running');
+    assert.equal(media[1].paused,true);
+    audio.setEnabled(false);assert.equal(context.state,'suspended');
+    audio.setEnabled(true);assert.equal(context.state,'running');
+    sources[0].end();
+    assert.equal(context.state,'suspended');
+    assert.equal(media[1].paused,outcome==='draw');
+    if(outcome!=='draw')assert.equal(media[1].src,NYAN_AUDIO_URLS.won);
+  }
+});
+
+test('missing Shadow audio does not block the result, and a rematch cancels a pending recording',async()=>{
+  const failed=await start({fetchAudio:async()=>({ok:false})});
+  const pending=failed.audio.playShadowDamage('shadow',0);
+  failed.audio.finish('won','nyan');
+  assert.equal(await pending,false);
+  assert.equal(failed.media[1].paused,false);
+  const {audio,sources}=await start();
+  const old=audio.playShadowDamage('shadow',0);
+  audio.reset();audio.setRunning(true);
+  assert.equal(await old,false);
+  assert.equal(sources.length,0);
 });
 
 test('every hurt loops a short sample and stops at exactly three audio-clock seconds',async()=>{

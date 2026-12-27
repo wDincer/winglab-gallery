@@ -75,9 +75,9 @@ export const projects = [
     slug: 'nyan-duello', title: 'Nyan Cat Düellosu', team: 'Miyavlayan Keçiler', date: '2026-11-01', time: '10:20', mode: 'eagle', genre: 'Düello', image: 'nyan-duello.jpg', accent: '#bd6d96',
     summary: 'Gökkuşağını peşine tak. Reçel ve Çokokrem düellosuna katıl.',
     description: 'Tek başına Shadow Cat’e karşı uç veya çevrimiçi bir rakiple düelloya gir. İlk oyuncu kedisini seçer, diğer kedi ikinci oyuncuya kalır. Nyan Cat reçel, Shadow Cat Çokokrem fırlatır.',
-    vehicle: 'Nyan Cat ve Shadow Cat', setting: 'Kozmik düello alanı', objective: 'Çevrimiçi düelloda iki kedinin de beş canı var. Tek oyunculu görevde üç canını koruyarak rakibini beş kez vur.',
-    features: ['Tek oyunculu görev ve çevrimiçi düello', 'İlk oyuncuya kedi seçimi', 'Beş isabetle zafer', 'Hasar alınca üç saniyelik miyav'],
-    keys: [['B', 'Kanat çırp'], ['← →', 'Yön değiştir'], ['Boşluk', 'Ateş et'], ['P', 'Tek oyunculu oyunu duraklat']],
+    vehicle: 'Nyan Cat ve Shadow Cat', setting: 'Kozmik düello alanı', objective: 'İki modda da her kedinin 10 canı var. Her isabet bir can götürür. Rakibinin canını sıfırla ve düelloyu kazan.',
+    features: ['Tek oyunculu görev ve çevrimiçi düello', 'İlk oyuncuya kedi seçimi', 'Shadow Cat iki can kaybettikçe özel ses efekti', 'Hasar alınca üç saniyelik miyav'],
+    keys: [['W / S', 'Yüksel / alçal, bırakınca yüksekliğini koru'], ['B', 'Kanat çırp'], ['← →', 'Yön değiştir'], ['↑ ↓', 'Yavaşla / dalışa geç'], ['Boşluk', 'Ateş et'], ['P', 'Tek oyunculu oyunu duraklat']],
     gesture: 'Kollarını kaldırıp aşağı çırparak yüksel. Rakibe kilitlenince ellerini birleştirerek saldır.'
   },
   {

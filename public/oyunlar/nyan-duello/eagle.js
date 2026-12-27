@@ -19,7 +19,7 @@ export function createEagleState(){
 
 function newGesture(left,right,time){
   return {left,right,canArm:true,armed:false,raisedAt:0,peakLeft:0,peakRight:0,
-    lastStroke:-Infinity,flapUntil:-Infinity,manualAt:-Infinity,idle:0,power:0,time};
+    lastStroke:-Infinity,flapUntil:-Infinity,manualAt:-Infinity,idle:0,power:0,time,manualHeight:false};
 }
 
 function updateGesture(state,input,dt,left,right){
@@ -49,7 +49,7 @@ function updateGesture(state,input,dt,left,right){
   const manual=Boolean(input.flap)&&state.time-gesture.lastStroke>=.18;
   const stroke=(powerstroke||manual)&&state.time-gesture.lastStroke>=.18;
   if(stroke){
-    gesture.armed=false;gesture.lastStroke=state.time;gesture.flapUntil=state.time+.95;
+    gesture.armed=false;gesture.lastStroke=state.time;gesture.flapUntil=state.time+.95;gesture.manualHeight=false;
     gesture.power=Math.min(1,gesture.power+.7);gesture.idle=0;
     if(manual)gesture.manualAt=state.time;
     state.flapCount++;
@@ -84,6 +84,15 @@ export function stepEagle(state,input,dt){
     state.speed=Math.max(state.speed,Math.min(210,state.speed+46));
     if(!state.flying){state.flying=true;state.launching=true;}
   }
+  // W/S take over altitude until a new stroke. Releasing the key must never
+  // restart an interrupted takeoff or the lift from an earlier B press.
+  const vertical=input.vertical===1||input.vertical===-1?input.vertical:0;
+  const gesture=gestures.get(state);
+  if(vertical){
+    gesture.manualHeight=true;
+    state.launching=false;
+    if(vertical>0)state.flying=true;
+  }
   const band=eagleBand(angle,state.flapping);
   state.band=band.id;
   const requestedBoost=Number(input.boost);
@@ -104,12 +113,13 @@ export function stepEagle(state,input,dt){
   if(state.flying){
     // The first stroke clears the long wingtips smoothly. Once airborne, a held
     // level posture fixes the height immediately rather than slowly drifting.
-    if(state.launching&&state.altitude<launchHeight)verticalTarget=10*liftMultiplier;
-    else if(band.id==='flap')verticalTarget=(10+state.flapPower*5)*liftMultiplier;
+    if(vertical)verticalTarget=vertical*18;
+    else if(state.launching&&state.altitude<launchHeight)verticalTarget=10*liftMultiplier;
+    else if(band.id==='flap'&&!gesture.manualHeight)verticalTarget=(10+state.flapPower*5)*liftMultiplier;
     else if(band.id==='dive')verticalTarget=-(7+clamp((80-angle)/80,0,1)*15);
     if(state.altitude>=1200)verticalTarget=Math.min(0,verticalTarget);
   }
-  if(verticalTarget===0)state.verticalSpeed=0;
+  if(vertical||verticalTarget===0)state.verticalSpeed=verticalTarget;
   else state.verticalSpeed+=(verticalTarget-state.verticalSpeed)*(1-Math.exp(-dt*7));
   state.altitude=clamp(state.altitude+state.verticalSpeed*dt,0,1200);
   if(state.launching&&state.altitude>=launchHeight){

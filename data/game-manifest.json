@@ -1569,13 +1569,13 @@
     "files": [
       {
         "path": "/app.js",
-        "size": 21195,
-        "sha256": "87a7f4cd055c724fe79f950e5d3f6a1cd21e6b4d5f9c5727ec70408478ca65bb"
+        "size": 21576,
+        "sha256": "665dedaeab42ca2f1c4401ed4756775b9e9ab1b5928de9a1176815d3b96e84e1"
       },
       {
         "path": "/audio.js",
-        "size": 9976,
-        "sha256": "86c4a19026c1d221428125f16ff76e5797cf2c6a14cafdc949cb75097860ac92"
+        "size": 10939,
+        "sha256": "3a32ce11630ebb544dbc20b7ee80cb6d3f30db987588473cbf73fa67706ca5bc"
       },
       {
         "path": "/cat-geometry.js",
@@ -1624,8 +1624,8 @@
       },
       {
         "path": "/duel.js",
-        "size": 6508,
-        "sha256": "3859d78be67a672f44e43950de7d00fca5c01cbdcb11fd2781f20ef74509c8ed"
+        "size": 6679,
+        "sha256": "e65cce1dc26735ecdb9175293ab151b97de0cbb6553624bce35886cbaf6215ee"
       },
       {
         "path": "/eagle-geometry.js",
@@ -1644,8 +1644,8 @@
       },
       {
         "path": "/eagle.js",
-        "size": 6658,
-        "sha256": "06d6edc776adfe1a81d883f08a5659beaf1c5f30ebba39ed5fde9618f2f851d4"
+        "size": 7176,
+        "sha256": "a35be1570ea254d073f966f3874f8178bbd6bec858408d2f731355de22eb356a"
       },
       {
         "path": "/flight.js",
@@ -1654,8 +1654,8 @@
       },
       {
         "path": "/index.html",
-        "size": 10507,
-        "sha256": "8ec60453dcca512ee0861925b74576de9aa305bce4c90948e84476c110286bae"
+        "size": 10352,
+        "sha256": "7b916c3fac4a72e5a01a75a8f7e10112689537f1915d9f9d12fded227881a348"
       },
       {
         "path": "/loss-video-config.js",
@@ -1669,18 +1669,18 @@
       },
       {
         "path": "/online-client.js",
-        "size": 3704,
-        "sha256": "bc0f0d77c731aec9fbed6f47ba8d18aa32ac1c7043acd830e57f31af7f9032c3"
+        "size": 3741,
+        "sha256": "fb80bf7086b963fab27654bcbb69045c7fdeb6e3fa0ec932bdc82aa1dad118d8"
       },
       {
         "path": "/online-sim.js",
-        "size": 7230,
-        "sha256": "8a7bfaba8fec1237108a863a3ee8ac1d7620cb7adc2e18bd375d4d566cc84299"
+        "size": 7436,
+        "sha256": "28142fb2d98d2d6ec3233c84db1ec09e4cfb2809df508dd5b8f3a044f5815ea1"
       },
       {
         "path": "/online.css",
-        "size": 8384,
-        "sha256": "5db8f771e195c775e73f6ec465d64911f72ba0154d30442174067916a9526c22"
+        "size": 8719,
+        "sha256": "b72c011f312064c018875f85885d4b8661849b33a2b43e3a646da591495b59b1"
       },
       {
         "path": "/pose.js",
@@ -1736,6 +1736,11 @@
         "path": "assets/audio/hurt.mp3",
         "size": 259584,
         "sha256": "eb18505f97c2cc81c372966dc5685ba9f94cdde5f716a7131fb5ff14ff6c4024"
+      },
+      {
+        "path": "assets/audio/shadow-duktur.mp3",
+        "size": 179589,
+        "sha256": "0986ead7d5c57e7d75aa1a33afb80c48f83e55ee9be8e1a86b91ce259fc72ba7"
       },
       {
         "path": "assets/audio/victory-tamek.mp3",

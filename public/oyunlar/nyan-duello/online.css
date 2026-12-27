@@ -45,7 +45,13 @@ body:not(.playing) .bottom-bar::after { content: 'REÇEL  /  ÇOKOKREM'; font-si
 body:has(#preflight:not([hidden])) :is(#reticle,#enemy-marker,#toast,#touch-controls) { visibility: hidden; }
 body.online .fighter[data-cat=nyan] .hearts { color: var(--pink); }
 body.online .fighter[data-cat=shadow] .hearts { color: #d9d8ef; }
-body.online .hearts .empty { color: #6b5b857d; }
+.battle-hud .hearts {
+  display: grid; grid-template-columns: repeat(10, 1fr);
+  width: clamp(155px, 17vw, 215px); text-align: center;
+  font-size: clamp(16px, 1.55vw, 21px); letter-spacing: 0; line-height: 1.1;
+}
+.enemy-card .hearts { margin-left: auto; }
+.battle-hud .hearts .empty { color: #83719980; }
 body.online .sector-label { display: none; }
 body.online #combat-notice { top: 30%; font-size: 11px; white-space: nowrap; }
 body.online #enemy-marker span, body.online #reticle small { font-size: 9px; }
@@ -80,6 +86,7 @@ body.online #pause { padding: 9px 14px; border: 1px solid #f4dbff55; background:
   body.playing .winglab, body.playing .telemetry { display: none; }
   .battle-hud .fighter .avatar { display: none; }
   .battle-hud .fighter h2 { font-size: 12px; }
+  .battle-hud .hearts { grid-template-columns: repeat(5, 1fr); width: 88px; }
   .battle-hud .versus { flex-direction: column; }
   #controls-hint span { font-size: 8px; }
   #controls-hint span:nth-child(2) { display: none; }

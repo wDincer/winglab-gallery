@@ -14,7 +14,9 @@ Sunucu uçuşu, ışınları ve hasarı saniyede 60 adımda hesaplar. İstemciye
 
 ## Miyavlayan Keçiler çevrimiçi düello
 
-`/oyunlar/nyan-duello/` sayfasındaki **Çok oyunculu** seçeneğiyle katıl. İlk oyuncu kedisini seçer. İkinci oyuncuya kalan kedi atanır. İki oyuncu da beş canla uçuşa başlar. **Tek oyunculu** modda üç canla bilgisayara karşı oynarsın.
+`/oyunlar/nyan-duello/` sayfasında **Tek oyunculu** seçeneğiyle bilgisayara karşı oyna veya **Çok oyunculu** seçeneğiyle çevrimiçi düelloya katıl. İlk oyuncu kedisini seçer, ikinci oyuncu kalan kediyle uçar. Her iki modda da Nyan Cat ve Shadow Cat düelloya 10 canla başlar. Her isabet bir can götürür.
+
+**W** ile yüksel, **S** ile alçal. Tuşu bırakınca o yükseklikte süzülürsün. **B** ile kanat çırpabilir, ok tuşlarıyla uçuşu yönetebilir veya kamerayla oynayabilirsin. Shadow Cat iki can kaybettikçe özel bir ses duyarsın. Çevrimiçi düelloda bu sesi iki oyuncu da duyar.
 
 Nebula Wing ile aynı sunucuyu kullanan bu oyun kendi eşleştirme sırasına sahiptir. `/api/nyan/` altındaki SSE ve POST isteklerini de aynı Node.js sürecine yönlendir. [Oyun ve sunucu ayrıntıları](docs/nyan-duello.md)
 

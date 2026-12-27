@@ -1,9 +1,9 @@
-import {createEagleState,stepEagle} from './eagle.js';
+import {createEagleState,stepEagle} from './eagle.js?v=nyan-vertical-v1';
 import {clamp} from './flight.js';
 import {CAT_GEOMETRY} from './cat-geometry.js';
 
-export const ENEMY_MAX_HEALTH=5;
-export const PLAYER_MAX_HEALTH=3;
+export const PLAYER_MAX_HEALTH=10;
+export const ENEMY_MAX_HEALTH=PLAYER_MAX_HEALTH;
 export const DUEL = Object.freeze({health:PLAYER_MAX_HEALTH,enemyHealth:ENEMY_MAX_HEALTH,range:94,shotCooldown:.75,enemyInterval:5.4,shotSpeed:126,hitRadius:CAT_GEOMETRY.hitRadius*CAT_GEOMETRY.enemyScale*2.5,launchHeight:28,liftMultiplier:2.8});
 export function createDuelState(){
   return {flight:createEagleState(),enemy:{x:0,altitude:28,distance:DUEL.range,health:ENEMY_MAX_HEALTH},
@@ -48,9 +48,15 @@ function segmentDistance(a,b,p){
 export function damage(state,who,position){
   if(state.status!=='playing')return false;
   if(who==='player'){
-    if(state.invulnerable>0)return false;
-    state.health=Math.max(0,state.health-1);state.invulnerable=1.1;event(state,'player-hit',position);
-  }else{state.enemy.health=Math.max(0,state.enemy.health-1);state.hits++;event(state,'enemy-hit',position);}
+    state.health=Math.max(0,state.health-1);
+    // The renderer uses this for a short flash. Every distinct impact still counts.
+    state.invulnerable=.25;
+    state.events.push({type:'player-hit',position,hp:state.health});
+  }else{
+    state.enemy.health=Math.max(0,state.enemy.health-1);
+    state.hits++;
+    state.events.push({type:'enemy-hit',position,hp:state.enemy.health});
+  }
   if(state.health===0||state.enemy.health===0){
     state.status=state.health===0?'lost':'won';state.flight.crashed=true;
     event(state,'explosion',position);event(state,state.status,position);

@@ -52,7 +52,7 @@ async function arena(t, options) {
       leave: () => post(game + '/leave', { token }),
       input: (seq, fire, more = {}) => post(game + '/input', {
         token, seq, fire, angle: 90, leftAngle: 90, rightAngle: 90, bank: 0,
-        handsTogether: false, flap: 0, ...more
+        handsTogether: false, flap: 0, vertical: 0, ...more
       })
     };
   }
@@ -79,6 +79,8 @@ test('first arrival picks once, second gets the other cat, Nebula stays independ
     assert.equal(view.seconds, 3);
     assert.equal(view.state.time, 0);
     assert.equal(view.state.flight.flying, true);
+    assert.equal(view.state.health, 10);
+    assert.equal(view.state.enemy.health, 10);
     assert.equal(view.slot, slot);
     assert.equal(view.cat, slot === 0 ? 'shadow' : 'nyan');
   }
@@ -134,6 +136,28 @@ test('a flap and shot survive a rapid input update and each affect the other pil
   assert.equal(view.state.projectiles[0].kind, 'choco');
 });
 
+test('the server transmits W/S altitude changes and release to the rival', async t => {
+  const { join } = await arena(t, { countdownMs: 0 });
+  const a = await join();
+  await a.next();
+  await a.choose('nyan');
+  await a.next();
+  const b = await join();
+  const { state } = await b.next();
+  assert.equal(await a.input(1, 0, { vertical: 2 }), 400);
+  assert.equal(await a.input(1, 0, { vertical: 1 }), 204);
+  let view;
+  do { view = await b.next(); } while (view.state.enemy.altitude <= state.enemy.altitude + 1);
+  assert.equal(view.state.flight.altitude, state.flight.altitude);
+  assert.equal(await a.input(2, 0), 204);
+  do { view = await b.next(); } while (view.state.enemy.verticalSpeed !== 0);
+  const held = view.state.enemy.altitude;
+  assert.equal((await b.next()).state.enemy.altitude, held);
+  assert.equal(await a.input(3, 0, { vertical: -1 }), 204);
+  do { view = await b.next(); } while (view.state.enemy.altitude >= held);
+  assert.ok(view.state.enemy.verticalSpeed < 0);
+});
+
 test('nyan inputs use monotonically increasing action counters and a single authoritative match result', async t => {
   const { join } = await arena(t, { countdownMs: 0 });
   const a = await join();
@@ -149,26 +173,34 @@ test('nyan inputs use monotonically increasing action counters and a single auth
   assert.equal(await a.input(1, 0, { bank: 1, flap: 1 }), 204);
   assert.equal(await a.input(3, 0), 400);
   let shots = 1;
+  const outgoing = [], incoming = [];
   let view;
   do {
     view = await a.next();
     assert.equal(view.cat, 'nyan');
-    assert.equal(view.state.health, 5);
+    assert.equal(view.state.health, 10);
     assert.equal(view.state.flight.flapCount, 0);
     assert.ok(view.state.shots <= shots);
-    if (shots < 5 && view.state.shots === shots && view.state.cooldown === 0) {
+    for (const e of view.state.events) if (e.type === 'enemy-hit') outgoing.push(e.hp);
+    if (shots < 10 && view.state.shots === shots && view.state.cooldown === 0) {
       shots++;
       assert.equal(await a.input(shots + 1, shots), 204);
     }
-  } while (view.type === 'frame' && view.state.time < 7);
+  } while (view.type === 'frame' && view.state.time < 9);
   assert.equal(view.type, 'result');
   assert.equal(view.state.status, 'won');
-  assert.equal(view.state.shots, 5);
+  assert.equal(view.state.shots, 10);
+  assert.equal(view.state.hits, 10);
+  assert.deepEqual(outgoing, [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]);
   let other;
-  do { other = await b.next(); } while (other.type === 'frame');
+  do {
+    other = await b.next();
+    for (const e of other.state.events) if (e.type === 'player-hit') incoming.push(e.hp);
+  } while (other.type === 'frame');
   assert.equal(other.type, 'result');
   assert.equal(other.state.status, 'lost');
   assert.equal(other.state.health, 0);
+  assert.deepEqual(incoming, outgoing);
   assert.equal(other.state.time, view.state.time);
   assert.equal(await a.input(100, 100), 410);
 });

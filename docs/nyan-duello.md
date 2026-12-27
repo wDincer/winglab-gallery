@@ -1,10 +1,19 @@
 # Miyavlayan Keçiler · Kozmik Düello
 
+Nyan Cat reçel, Shadow Cat Çokokrem fırlatır. Tek oyunculu ve çevrimiçi düellolarda **iki kedi de 10 canla başlar**. Her isabet bir can götürür. Rakibinin canını sıfırlayan oyuncu kazanır.
+
+## Uçuş ve ateş
+
+- **W** tuşuna basılı tutarak yüksel, **S** ile alçal. Tuşu bıraktığında dikey hareket durur ve kedin o yükseklikte süzülür.
+- **B** ile kanat çırp. **←** ve **→** ile dön, **↑** ile yavaşla, **↓** ile dalışa geç.
+- **Boşluk** ile ateş et. Nişangâh yeşile döndüğünde rakibe kilitlenmişsindir.
+- Kamerayla oynarken yükselmek için kollarını kaldırıp aşağı çırp. Bir kolunu indirerek o yöne dön. İki kolunu omuz hizasında açarak süzül. Her atış için ellerini açıp yeniden birleştir.
+
 ## Çevrimiçi düello
 
 Giriş ekranında klavye veya kamera kontrolünü seçip **Çok oyunculu** düğmesine bas. Odaya ilk giren oyuncu Nyan Cat veya Shadow Cat’i seçer. İkinci oyuncu, seçim henüz tamamlanmadıysa bekler ve kalan kediyle katılır. Seçim sabitlenince iki oyuncu da kedisini üç saniyelik geri sayımda görür.
 
-İki kedi de havada ve beş canla başlar. Nyan Cat reçel, Shadow Cat Çokokrem fırlatır. Boşluk ile ateş et veya ellerini birleştir. B ile çırp, sağ ve sol oklarla dön. Rakibini beş kez vurduğunda kazanırsın. İki kedi aynı anda son canını kaybederse sonuç beraberliktir.
+İki kedi de düelloya havada başlar. İkisi de son canını aynı anda kaybederse karşılaşma berabere biter.
 
 Karşılaşma çevrimiçiyken duraklatılamaz. Bir oyuncu ayrılırsa diğeri yeni bir rakip arayabilir veya menüye dönebilir. **Yeni rakip ara** her seferinde yeni bir eşleşme başlatır. İlk oyuncu olma sırası yeniden belirlenir.
 
@@ -12,13 +21,19 @@ Karşılaşma çevrimiçiyken duraklatılamaz. Bir oyuncu ayrılırsa diğeri ye
 
 İki oyuncu da aynı sunucuda `/oyunlar/nyan-duello/` adresini açmalı. Tarayıcıdan sunucuya yalnızca uçuş ve ateş komutları ile kedi seçimi gider. Sunucu kedi atamalarını, uçuşu, atışları, isabetleri ve sonucu yönetir. Kuyruk ve maçlar bellekte saklanır. `/api/nyan/stream` SSE akışını ve `/api/nyan/select`, `/api/nyan/input`, `/api/nyan/leave` POST isteklerini tek bir sunucu sürecine yönlendir.
 
-## Tek oyunculu mod ve sesler
+`/api/nyan/input` isteğindeki `vertical` alanı, klavyeden gelen dikey hareket komutunu taşır. **W** için `1`, **S** için `-1`, tuşlar bırakıldığında `0` gönderilir. Sunucu kanat çırpma ve yön komutlarını ayrıca işler.
 
-Shadow Cat beş reçel isabetiyle yenilir. Oyuncunun üç canı korunur. Rakibin can göstergesi, isabet sayacı, yardım ve sonuç metinleri beş isabete göre güncellenmiştir.
+## Tek oyunculu mod
 
-Oyuncu hasar alınca mevcut `assets/audio/hurt.mp3` miyavı üç ses saniyesi çalar. Kayıt kısa ise döngüye alınır; ses saati tam üç saniyede durdurur. Son can kaybındaki miyav da tamamlanır. Rakibe vurma sesi miyavdan ayrıdır.
+Nyan Cat ile bilgisayarın yönettiği Shadow Cat’e karşı uçarsın. **P** ile oyunu duraklatabilir, **R** ile yeniden başlatabilirsin.
 
-Zaferde `assets/projectiles/jam.png` reçel görseli ve kullanıcının Tamek müziği gösterilir/çalınır. Yenilgide `assets/projectiles/choco.png` Çokokrem görseli ve Çokokrem kaydı çalınır; doğal bitişinden sonra `playzz-fah-491090.mp3` kaydı başlar. Fah kaydının doğal bitişi tam ekran video oynatıcısını tetikler. Eski patlama MP3'ü artık çalınmaz; sıra sabit zamanlayıcıya dayanmaz.
+## Sesler
+
+Shadow Cat her iki isabette bir, **8, 6, 4, 2 ve 0** kalpte, [“Lülülü, duktur yok mu?”](https://www.myinstants.com/en/instant/duktur-yokmu-duktur-adam-oluyo-lululu-66049/) diye seslenir. Çevrimiçi düelloda iki oyuncu da `assets/audio/shadow-duktur.mp3` kaydını duyar. Kayıt hâlâ çalıyorsa başa döner. Son kalpte kayıt bittiğinde sonuç müziği başlar.
+
+Kedin hasar alınca üç saniyelik bir miyav duyarsın. Oyun bu süreyi doldurmak için `assets/audio/hurt.mp3` kaydını tekrarlar. Son kalbini kaybettiğinde de miyav tamamlanır. Rakibe isabet ettirdiğinde farklı bir ses duyarsın.
+
+Sonuç ekranında kazanan kedinin ürününü görürsün. Nyan Cat kazanırsa Tamek, Shadow Cat kazanırsa Çokokrem müziği çalar. Kaybeden oyuncu bu müziğin ardından Fah kaydını duyar. Kayıt bittiğinde tam ekran video oynatıcısı açılır.
 
 Kullanıcının sesleri pakette şu adlarla saklanır:
 

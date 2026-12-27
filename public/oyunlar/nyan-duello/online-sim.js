@@ -15,7 +15,9 @@ function position(p) {
 function createPilot(cat, slot) {
   const flight = {
     ...createEagleState(), altitude: DUEL.launchHeight, flying: true,
-    heading: 180 * slot, distance: slot ? 180 : -180,
+    // A little over eight seconds of level flight before passing, with both
+    // players within reticle lock range from the opening frame.
+    heading: 180 * slot, distance: slot ? 202 : -202,
     speed: eagleBand(90).target, returning: false
   };
   return {
@@ -40,7 +42,7 @@ function move(pilot, input, dt) {
     angle: input.angle, leftAngle: input.leftAngle, rightAngle: input.rightAngle, bank: input.bank
   };
   stepEagle(p, {
-    ...wings, active: true, flap: input.flap,
+    ...wings, active: true, flap: input.flap, vertical: input.vertical,
     launchHeight: DUEL.launchHeight, liftMultiplier: DUEL.liftMultiplier
   }, dt);
 
@@ -124,8 +126,8 @@ function advanceShots(duel, dt) {
     if (target.health > 0) {
       target.health--;
       shooter.hits++;
-      target.events.push({ type: 'player-hit', position: end });
-      shooter.events.push({ type: 'enemy-hit', position: end });
+      target.events.push({ type: 'player-hit', position: end, hp: target.health });
+      shooter.events.push({ type: 'enemy-hit', position: end, hp: target.health });
     }
     return false;
   });
