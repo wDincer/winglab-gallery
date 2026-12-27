@@ -46,12 +46,17 @@ body:has(#preflight:not([hidden])) :is(#reticle,#enemy-marker,#toast,#touch-cont
 body.online .fighter[data-cat=nyan] .hearts { color: var(--pink); }
 body.online .fighter[data-cat=shadow] .hearts { color: #d9d8ef; }
 .battle-hud .hearts {
-  display: grid; grid-template-columns: repeat(10, 1fr);
-  width: clamp(155px, 17vw, 215px); text-align: center;
-  font-size: clamp(16px, 1.55vw, 21px); letter-spacing: 0; line-height: 1.1;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+  width: clamp(122px, 11vw, 148px); margin-top: 6px;
+  filter: drop-shadow(0 1px 3px #0a071c);
 }
 .enemy-card .hearts { margin-left: auto; }
-.battle-hud .hearts .empty { color: #83719980; }
+.battle-hud .hearts .empty { color: inherit; }
+.hearts svg { display: block; width: 100%; }
+.hearts .outline { fill: #211a34; stroke: currentColor; stroke-opacity: .58; stroke-width: 1.4; }
+.hearts .fill { fill: currentColor; }
+.hearts .half .fill { clip-path: inset(0 50% 0 0); }
+.hearts .empty .fill { display: none; }
 body.online .sector-label { display: none; }
 body.online #combat-notice { top: 30%; font-size: 11px; white-space: nowrap; }
 body.online #enemy-marker span, body.online #reticle small { font-size: 9px; }
@@ -86,7 +91,7 @@ body.online #pause { padding: 9px 14px; border: 1px solid #f4dbff55; background:
   body.playing .winglab, body.playing .telemetry { display: none; }
   .battle-hud .fighter .avatar { display: none; }
   .battle-hud .fighter h2 { font-size: 12px; }
-  .battle-hud .hearts { grid-template-columns: repeat(5, 1fr); width: 88px; }
+  .battle-hud .hearts { width: clamp(94px, 29vw, 120px); gap: 2px; }
   .battle-hud .versus { flex-direction: column; }
   #controls-hint span { font-size: 8px; }
   #controls-hint span:nth-child(2) { display: none; }

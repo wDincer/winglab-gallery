@@ -1,6 +1,6 @@
 # Miyavlayan Keçiler · Kozmik Düello
 
-Nyan Cat reçel, Shadow Cat Çokokrem fırlatır. Tek oyunculu ve çevrimiçi düellolarda **iki kedi de 10 canla başlar**. Her isabet bir can götürür. Rakibinin canını sıfırlayan oyuncu kazanır.
+Nyan Cat reçel, Shadow Cat Çokokrem fırlatır. Tek oyunculu ve çevrimiçi düellolarda her kedinin göstergesinde **5 dolu kalp** vardır. Her isabet yarım kalp götürür. İlk isabette bir kalbin yarısı, ikinci isabette kalan yarısı boşalır. Rakibini **10 kez** vurduğunda son kalbini de tüketir ve düelloyu kazanırsın.
 
 ## Uçuş ve ateş
 
@@ -13,7 +13,7 @@ Nyan Cat reçel, Shadow Cat Çokokrem fırlatır. Tek oyunculu ve çevrimiçi d�
 
 Giriş ekranında klavye veya kamera kontrolünü seçip **Çok oyunculu** düğmesine bas. Odaya ilk giren oyuncu Nyan Cat veya Shadow Cat’i seçer. İkinci oyuncu, seçim henüz tamamlanmadıysa bekler ve kalan kediyle katılır. Seçim sabitlenince iki oyuncu da kedisini üç saniyelik geri sayımda görür.
 
-İki kedi de düelloya havada başlar. İkisi de son canını aynı anda kaybederse karşılaşma berabere biter.
+İki kedi de düelloya havada başlar. İkisi de son yarım kalbini aynı anda kaybederse karşılaşma berabere biter.
 
 Karşılaşma çevrimiçiyken duraklatılamaz. Bir oyuncu ayrılırsa diğeri yeni bir rakip arayabilir veya menüye dönebilir. **Yeni rakip ara** her seferinde yeni bir eşleşme başlatır. İlk oyuncu olma sırası yeniden belirlenir.
 
@@ -29,7 +29,9 @@ Nyan Cat ile bilgisayarın yönettiği Shadow Cat’e karşı uçarsın. **P** i
 
 ## Sesler
 
-Shadow Cat her iki isabette bir, **8, 6, 4, 2 ve 0** kalpte, [“Lülülü, duktur yok mu?”](https://www.myinstants.com/en/instant/duktur-yokmu-duktur-adam-oluyo-lululu-66049/) diye seslenir. Çevrimiçi düelloda iki oyuncu da `assets/audio/shadow-duktur.mp3` kaydını duyar. Kayıt hâlâ çalıyorsa başa döner. Son kalpte kayıt bittiğinde sonuç müziği başlar.
+Nyan Cat veya Shadow Cat bir tam kalp kaybettiğinde [“Lülülü, duktur yok mu?”](https://www.myinstants.com/en/instant/duktur-yokmu-duktur-adam-oluyo-lululu-66049/) kaydı çalar. Oyun isabetleri her kedi için ayrı sayar. Bir kedinin aldığı 2., 4., 6., 8. ve 10. isabette sesi duyarsın.
+
+Tek oyunculu modda kalbi sen de kaybetsen rakibin de kaybetse aynı sesi duyarsın. Çevrimiçi düelloda iki oyuncu da `assets/audio/shadow-duktur.mp3` kaydını kendi cihazında duyar. Kayıt hâlâ çalıyorsa başa döner. Sonuç ekranında önce “Lülülü” kaydı tamamlanır, ardından sonuç müziği başlar.
 
 Kedin hasar alınca üç saniyelik bir miyav duyarsın. Oyun bu süreyi doldurmak için `assets/audio/hurt.mp3` kaydını tekrarlar. Son kalbini kaybettiğinde de miyav tamamlanır. Rakibe isabet ettirdiğinde farklı bir ses duyarsın.
 

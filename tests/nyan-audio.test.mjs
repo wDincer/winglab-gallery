@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {heartState,heartLabel,HEARTS,MAX_HEALTH} from '../public/oyunlar/nyan-duello/hearts.js';
 import {NyanAudio,NYAN_AUDIO_URLS,HURT_SECONDS} from '../public/oyunlar/nyan-duello/audio.js';
 
 const flush=async()=>{for(let i=0;i<6;i++)await Promise.resolve();};
@@ -41,33 +42,67 @@ function audiblePlays(plays){return plays.filter(play=>!play.muted).map(play=>pl
 test('Nyan uses local supplied result recordings and existing gameplay recordings',()=>{
   assert.deepEqual(NYAN_AUDIO_URLS,{
     music:'./assets/audio/background.mp3',hurt:'./assets/audio/hurt.mp3',hit:'./assets/audio/hit.mp3',
-    shadow:'./assets/audio/shadow-duktur.mp3',
+    heart:'./assets/audio/shadow-duktur.mp3',
     won:'./assets/audio/victory-tamek.mp3',lost:'./assets/audio/defeat-cokokrem.mp3',lostExtra:'./assets/audio/defeat-fah.mp3'
   });
   assert.equal(HURT_SECONDS,3);
 });
 
-test('only every second hit on Shadow restarts the recording, once per health threshold',async()=>{
-  const {audio,sources}=await start();
-  for(let hp=9;hp>=0;hp--){
-    assert.equal(await audio.playShadowDamage('nyan',hp),false);
-    assert.equal(await audio.playShadowDamage('shadow',hp),hp%2===0);
-    assert.equal(await audio.playShadowDamage('shadow',hp),false);
-    assert.equal(sources.length,Math.floor((10-hp)/2));
-    assert.ok(sources.slice(0,-1).every(source=>source.ended));
-    if(sources.length)assert.equal(sources.at(-1).ended,false);
+test('five hearts lose half a heart on each of ten hits and label fractional values in Turkish',()=>{
+  assert.equal(HEARTS,5);assert.equal(MAX_HEALTH,10);
+  for(let hp=10;hp>=0;hp--){
+    const icons=Array.from({length:HEARTS},(_,i)=>heartState(hp,i));
+    assert.equal(icons.filter(icon=>icon==='full').length,Math.floor(hp/2));
+    assert.equal(icons.filter(icon=>icon==='half').length,hp%2);
+    assert.equal(icons.filter(icon=>icon==='empty').length,5-Math.ceil(hp/2));
+    assert.equal(heartLabel(hp),String(hp/2).replace('.',','));
   }
-  audio.reset();audio.setRunning(true);
-  assert.equal(sources.at(-1).ended,true);
-  assert.equal(await audio.playShadowDamage('shadow',8),true);
 });
 
-test('both online players hear the last Shadow clip before the result track, even with a delayed decode',async()=>{
+test('a full heart loss on either side restarts the clip, once per threshold even with repeated frames',async()=>{
+  for(const player of [true,false]){
+    const {audio,sources}=await start();
+    for(let hp=9;hp>=0;hp--){
+      const pair=player?[hp,10]:[10,hp];
+      assert.equal(await audio.updateHealth(...pair),hp%2===0);
+      assert.equal(await audio.updateHealth(...pair),false);
+      assert.equal(sources.length,Math.floor((10-hp)/2));
+      assert.ok(sources.slice(0,-1).every(source=>source.ended));
+      if(sources.length)assert.equal(sources.at(-1).ended,false);
+    }
+    audio.reset();audio.setRunning(true);
+    assert.equal(sources.at(-1).ended,true);
+    assert.equal(await audio.updateHealth(8,10),true);
+  }
+});
+
+test('the two health bars are independent and skipped network frames still play the cue',async()=>{
+  const {audio,sources}=await start();
+  for(const [mine,other,expected] of [[9,10,0],[9,9,0],[9,8,1],[8,8,2],[5,8,3],[5,7,3],[4,7,4],[4,6,5],[0,0,6]]){
+    await audio.updateHealth(mine,other);
+    assert.equal(sources.length,expected);
+  }
+});
+
+test('the voice is louder than both new and existing hits and restores the mix when it ends',async()=>{
+  const {audio,media}=await start();
+  await audio.playHit();
+  assert.equal(await audio.updateHealth(10,8),true);
+  await audio.playHurt();
+  assert.equal(audio.cue.gain.gain.value,1);
+  assert.ok(media[0].volume<.1);
+  for(const voice of audio.voices)assert.ok(voice.gain.gain.value<.1);
+  audio.cue.source.end();
+  assert.equal(media[0].volume,.24);
+  for(const voice of audio.voices)assert.equal(voice.gain.gain.value,voice.volume);
+});
+
+test('both online players hear the last heart clip before the result track, even with a delayed decode',async()=>{
   for(const outcome of ['won','lost','draw']){
     let resolve;
     const download=new Promise(res=>{resolve=res;});
     const {audio,context,sources,media}=await start({fetchAudio:()=>download});
-    const final=audio.playShadowDamage('shadow',0);
+    const final=audio.updateHealth(...(outcome==='draw'?[0,0]:outcome==='won'?[10,0]:[0,10]));
     if(outcome==='draw')audio.setRunning(false);else audio.finish(outcome,'nyan');
     assert.equal(media[1].paused,true);
     resolve({ok:true,arrayBuffer:async()=>new ArrayBuffer(8)});
@@ -83,17 +118,34 @@ test('both online players hear the last Shadow clip before the result track, eve
   }
 });
 
-test('missing Shadow audio does not block the result, and a rematch cancels a pending recording',async()=>{
-  const failed=await start({fetchAudio:async()=>({ok:false})});
-  const pending=failed.audio.playShadowDamage('shadow',0);
-  failed.audio.finish('won','nyan');
-  assert.equal(await pending,false);
-  assert.equal(failed.media[1].paused,false);
-  const {audio,sources}=await start();
-  const old=audio.playShadowDamage('shadow',0);
+test('native MP3 playback covers suspended Web Audio and failed downloads, including the final heart',async()=>{
+  for(const failure of ['fetch','suspend']){
+    const {audio,media,context,errors}=await start(failure==='fetch'?{fetchAudio:async url=>({ok:url!==NYAN_AUDIO_URLS.heart,arrayBuffer:async()=>new ArrayBuffer(8)})}:{});
+    if(failure==='suspend')await context.suspend();
+    assert.equal(await audio.updateHealth(0,10),true);
+    audio.finish('lost','shadow');
+    assert.equal(media[2].src,NYAN_AUDIO_URLS.heart);
+    assert.deepEqual(errors,[]);
+    assert.equal(media[2].paused,false);assert.equal(media[2].muted,false);
+    assert.equal(media[1].paused,true);
+    audio.setEnabled(false);assert.equal(media[2].paused,true);
+    audio.setEnabled(true);assert.equal(media[2].paused,false);
+    media[2].end();assert.equal(media[1].paused,false);
+  }
+});
+
+test('a rematch cancels a pending heart clip and mute is respected without replaying old hits',async()=>{
+  let resolve;
+  const download=new Promise(res=>{resolve=res;});
+  const {audio,sources}=await start({fetchAudio:()=>download});
+  const old=audio.updateHealth(10,0);
   audio.reset();audio.setRunning(true);
+  resolve({ok:true,arrayBuffer:async()=>new ArrayBuffer(8)});
   assert.equal(await old,false);
+  audio.setEnabled(false);assert.equal(await audio.updateHealth(10,8),false);
+  audio.setEnabled(true);assert.equal(await audio.updateHealth(10,8),false);
   assert.equal(sources.length,0);
+  assert.equal(await audio.updateHealth(10,6),true);
 });
 
 test('every hurt loops a short sample and stops at exactly three audio-clock seconds',async()=>{

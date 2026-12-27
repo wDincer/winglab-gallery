@@ -1569,13 +1569,13 @@
     "files": [
       {
         "path": "/app.js",
-        "size": 21576,
-        "sha256": "665dedaeab42ca2f1c4401ed4756775b9e9ab1b5928de9a1176815d3b96e84e1"
+        "size": 21600,
+        "sha256": "2731beb972b3801d94a5558a672c47b2da20c79f8b0a941fd4fdb80a85a7deb7"
       },
       {
         "path": "/audio.js",
-        "size": 10939,
-        "sha256": "3a32ce11630ebb544dbc20b7ee80cb6d3f30db987588473cbf73fa67706ca5bc"
+        "size": 13136,
+        "sha256": "fe739c00dbff48115b3ea8dfe32dc4091e7b34e04025fcbf37700fd7a760aed1"
       },
       {
         "path": "/cat-geometry.js",
@@ -1624,8 +1624,8 @@
       },
       {
         "path": "/duel.js",
-        "size": 6679,
-        "sha256": "e65cce1dc26735ecdb9175293ab151b97de0cbb6553624bce35886cbaf6215ee"
+        "size": 6727,
+        "sha256": "1cc04ae7a43d48f6c01a17bf1ceefe96531cde37a0c30b7c63a6dc90a6340dce"
       },
       {
         "path": "/eagle-geometry.js",
@@ -1653,9 +1653,14 @@
         "sha256": "91e57f357e9c26c23659903c7baae74427a911184ca36f9279f415a6319ae207"
       },
       {
+        "path": "/hearts.js",
+        "size": 1225,
+        "sha256": "a903e2a93a6b68e13a3db8414d54426e5ee4aa0c77c75175d711cee4965265d8"
+      },
+      {
         "path": "/index.html",
-        "size": 10352,
-        "sha256": "7b916c3fac4a72e5a01a75a8f7e10112689537f1915d9f9d12fded227881a348"
+        "size": 10361,
+        "sha256": "c552cd709c33db8edabf126cc7434c6440825d7d0a4ebd56e67166f413bb283a"
       },
       {
         "path": "/loss-video-config.js",
@@ -1679,8 +1684,8 @@
       },
       {
         "path": "/online.css",
-        "size": 8719,
-        "sha256": "b72c011f312064c018875f85885d4b8661849b33a2b43e3a646da591495b59b1"
+        "size": 8953,
+        "sha256": "b622b11d3955e936e3243fd8a55784b5dd83518c7ff252d90fd0e835a18e6b4f"
       },
       {
         "path": "/pose.js",

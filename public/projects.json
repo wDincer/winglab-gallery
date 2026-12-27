@@ -336,11 +336,11 @@
     "description": "Tek başına Shadow Cat’e karşı uç veya çevrimiçi bir rakiple düelloya gir. İlk oyuncu kedisini seçer, diğer kedi ikinci oyuncuya kalır. Nyan Cat reçel, Shadow Cat Çokokrem fırlatır.",
     "vehicle": "Nyan Cat ve Shadow Cat",
     "setting": "Kozmik düello alanı",
-    "objective": "İki modda da her kedinin 10 canı var. Her isabet bir can götürür. Rakibinin canını sıfırla ve düelloyu kazan.",
+    "objective": "Her kedi 5 dolu kalple başlar. Her isabet yarım kalp götürür. Rakibini 10 kez vur ve düelloyu kazan.",
     "features": [
       "Tek oyunculu görev ve çevrimiçi düello",
       "İlk oyuncuya kedi seçimi",
-      "Shadow Cat iki can kaybettikçe özel ses efekti",
+      "Her tam kalp kaybında “Lülülü” sesi",
       "Hasar alınca üç saniyelik miyav"
     ],
     "keys": [

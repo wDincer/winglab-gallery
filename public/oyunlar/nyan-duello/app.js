@@ -1,9 +1,10 @@
-import {createDuelState,stepDuel,ClapGesture,ENEMY_MAX_HEALTH,PLAYER_MAX_HEALTH} from './duel.js?v=nyan-hearts-v2';
+import {createDuelState,stepDuel,ClapGesture} from './duel.js?v=nyan-hearts-v3';
+import {renderHearts,heartLabel} from './hearts.js';
 import {stepEagle} from './eagle.js?v=nyan-vertical-v1';
 import {PoseController} from './pose.js';
 import {createDuelScene} from './duel-scene.js?v=nyan-online-v1';
 import {joinOnline,interpolate} from './online-client.js?v=nyan-hearts-v2';
-import {NyanAudio} from './audio.js?v=nyan-hearts-v2';
+import {NyanAudio} from './audio.js?v=nyan-hearts-v3';
 import {LossVideo} from './loss-video.js?v=nyan-loss-video-v1';
 import {LOSS_VIDEO_SOURCE} from './loss-video-config.js?v=nyan-loss-video-v1';
 
@@ -16,7 +17,7 @@ const formatTime=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.f
 const lossVideo=new LossVideo({overlay:$('loss-video-overlay'),video:$('loss-video'),playButton:$('loss-video-play'),closeButton:$('loss-video-close'),fullscreenButton:$('loss-video-fullscreen'),source:LOSS_VIDEO_SOURCE,onError:()=>toast('Video açılamadı. Oynat düğmesiyle yeniden deneyebilirsin.',4)});
 const sounds=new NyanAudio({onError:()=>toast('Ses yüklenemedi. Ses düğmesiyle yeniden deneyebilirsin.',4),onLossVideo:()=>{void lossVideo.play();}});
 let muted=false;try{muted=localStorage.getItem('nyan-muted')==='true';}catch{}
-function applyMute(){sounds.setEnabled(!muted);lossVideo.setEnabled(!muted);$('sound').textContent=muted?'♪̸':'♫';$('sound').setAttribute('aria-label',muted?'Sesi aç':'Sesi kapat');$('sound').setAttribute('aria-pressed',String(muted));}
+function applyMute(){sounds.setEnabled(!muted);lossVideo.setEnabled(!muted);$('sound').textContent=muted?'♪̸':'♫';$('sound').setAttribute('aria-label',muted?'Sesi aç':'Sesi kapat');$('sound').title=muted?'Ses kapalı · Sesi aç':'Ses açık · Sesi kapat';$('sound').setAttribute('aria-pressed',String(muted));}
 applyMute();
 function play(name){if(name==='hurt')void sounds.playHurt();if(name==='hit')void sounds.playHit();}
 function toast(message,seconds=2){$('toast').textContent=message;toastUntil=performance.now()+seconds*1000;}
@@ -52,8 +53,8 @@ function showCats(){
   }
   $('enemy-marker').querySelector('span').textContent=caps(cats[other].name);
   document.querySelector('.weapon-status span').textContent=cats[mine].weapon;
-  hearts('player-health',state.health,PLAYER_MAX_HEALTH);
-  hearts('enemy-health',state.enemy.health,ENEMY_MAX_HEALTH);
+  renderHearts($('player-health'),state.health);
+  renderHearts($('enemy-health'),state.enemy.health);
 }
 function stopCamera(){
   cameraAttempt++;
@@ -106,7 +107,7 @@ function receive(message){
   if(type==='choose'){
     phase=type;
     $('pick-nyan').disabled=$('pick-shadow').disabled=false;
-    lobby('Kedini seç.','İlk sen geldin. Diğer kedi rakibinin olacak. İkiniz de 10 kalple başlayacaksınız.');
+    lobby('Kedini seç.','İlk sen geldin. Diğer kedi rakibinin olacak. İkiniz de 5 kalple başlayacaksınız.');
     $('pick-nyan').focus({preventScroll:true});
     return;
   }
@@ -273,6 +274,7 @@ window.addEventListener('keydown',event=>{
   if($('help-dialog').open)return;
   if(state.status!=='ready'&&['Space','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.code))event.preventDefault();
   if(event.repeat)return;
+  if(inBattle())sounds.resumeOnGesture();
   if(event.code==='KeyP'||event.code==='Escape'){togglePause();return;}
   if(!online()&&event.code==='KeyR'&&state.status!=='ready'){begin();return;}
   if(source!=='keyboard'||!inBattle()||manualPaused)return;
@@ -281,6 +283,7 @@ window.addEventListener('keydown',event=>{
   if(event.code==='Space')queuedFire=true;
 });
 window.addEventListener('keyup',event=>keys.delete(event.code));
+window.addEventListener('pointerdown',()=>{if(inBattle())sounds.resumeOnGesture();});
 window.addEventListener('blur',()=>{if(inBattle()){manualPaused=!online();resetInput();}});
 document.addEventListener('visibilitychange',()=>{sounds.setHidden(document.hidden);lossVideo.setHidden(document.hidden);if(document.hidden&&inBattle()){manualPaused=!online();resetInput();}});
 for(const [id,key]of[['touch-left','ArrowLeft'],['touch-right','ArrowRight']]){
@@ -288,14 +291,13 @@ for(const [id,key]of[['touch-left','ArrowLeft'],['touch-right','ArrowRight']]){
   $(id).onpointerup=$(id).onpointercancel=()=>keys.delete(key);
 }
 $('touch-flap').onpointerdown=e=>{e.preventDefault();queuedFlap=true;};$('touch-fire').onpointerdown=e=>{e.preventDefault();queuedFire=true;};
-function hearts(id,value,maximum){const el=$(id);el.innerHTML=Array.from({length:maximum},(_,i)=>`<span class="${i>=value?'empty':''}">♥</span>`).join(' ');el.setAttribute('aria-label',`${maximum} üzerinden ${value} can`);}
 let last=performance.now(),lastHud=0,wasPaused=false;
 function frame(now){
   const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
   const playing=inBattle(),trackingLost=source==='camera'&&!pose;
   const paused=playing&&!online()&&(manualPaused||trackingLost||document.hidden||$('help-dialog').open);
   if(paused&&!wasPaused)resetInput();
-  const finalFrame=phase==='result'&&state.events.some(ev=>['won','lost','draw'].includes(ev.type));
+  const finalFrame=phase==='result'&&state.events.length>0;
   sounds.setHidden(document.hidden);sounds.setRunning((playing&&!paused)||finalFrame);lossVideo.setHidden(document.hidden);
   wasPaused=paused;
   let input={active:playing&&!paused,paused,angle:90,bank:0};
@@ -310,11 +312,13 @@ function frame(now){
   input.flap=queuedFlap;input.fire=queuedFire;queuedFlap=queuedFire=false;
   if(!online())stepDuel(state,input,dt);
   else if(playing)connection.input(document.hidden||trackingLost||$('help-dialog').open?{}:input);
+  // Read the actual totals on both clients, even when several network frames arrive together.
+  if((playing&&!paused)||finalFrame)void sounds.updateHealth(state.health,state.enemy.health);
   for(const ev of state.events){
     if(ev.type==='fire'){reticleUntil=now+150;toast(cats[state.cat||'nyan'].team+' YOLDA',.6);}
     if(ev.type==='flap')toast(!online()&&state.flight.flapCount===1?'TEK ÇIRPIŞ · KALKIŞ TAMAM':'GÜÇLÜ ÇIRPIŞ · YÜKSELİYORSUN',1.4);
-    if(ev.type==='player-hit'){play('hurt');void sounds.playShadowDamage(state.cat||'nyan',ev.hp);flashUntil=now+280;toast(`İSABET ALDIN · ${state.health} CAN`,2);}
-    if(ev.type==='enemy-hit'){play('hit');void sounds.playShadowDamage(state.enemy.cat||'shadow',ev.hp);toast(`TAM İSABET · ${state.hits} / ${ENEMY_MAX_HEALTH}`,2);}
+    if(ev.type==='player-hit'){play('hurt');flashUntil=now+280;toast(`İSABET ALDIN · ${heartLabel(state.health)} KALP`,2);}
+    if(ev.type==='enemy-hit'){play('hit');toast(`TAM İSABET · RAKİPTE ${heartLabel(state.enemy.health)} KALP`,2);}
     if(['won','lost','draw'].includes(ev.type))showEnd(ev.type);
   }
   const visible=view.render(previous?interpolate(previous,state,now):state,dt,paused);state.events=[];
@@ -326,8 +330,10 @@ function frame(now){
   const marker=$('enemy-marker');marker.hidden=!playing||!visible.enemyScreen.visible||state.enemy.health===0;
   if(!marker.hidden){marker.style.left=`${visible.enemyScreen.x}px`;marker.style.top=`${visible.enemyScreen.y}px`;marker.classList.toggle('locked',locked);}
   $('combat-notice').textContent=playing&&!paused?(online()?guidance():state.warning?'⚠ ÇOKOKREM GELİYOR · YÖN DEĞİŞTİR':''):'';
+  renderHearts($('player-health'),state.health);
+  renderHearts($('enemy-health'),state.enemy.health);
   if(now-lastHud>90){
-    lastHud=now;hearts('player-health',state.health,PLAYER_MAX_HEALTH);hearts('enemy-health',state.enemy.health,ENEMY_MAX_HEALTH);
+    lastHud=now;
     $('timer').textContent=formatTime(state.time);$('altitude').innerHTML=`${Math.round(state.flight.altitude)}<small> M</small>`;$('speed').innerHTML=`${Math.round(state.flight.speed)}<small> KT</small>`;$('flaps').textContent=String(state.flight.flapCount).padStart(2,'0');
     $('altitude-bar').style.width=`${Math.min(100,state.flight.altitude/1.6)}%`;$('speed-bar').style.width=`${Math.min(100,state.flight.speed/2.4)}%`;
     $('flight-mode').textContent=!state.flight.flying?'KALKIŞ BEKLİYOR':input.vertical>0?'YÜKSELİŞ':input.vertical<0?'ALÇALIŞ':({flap:'GÜÇLÜ YÜKSELİŞ',glide:'DENGELİ SÜZÜLÜŞ',brake:'YAVAŞLAMA',dive:'DALIŞ'})[state.flight.band];

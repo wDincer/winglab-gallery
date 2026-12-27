@@ -1,8 +1,9 @@
 import {createEagleState,stepEagle} from './eagle.js?v=nyan-vertical-v1';
 import {clamp} from './flight.js';
 import {CAT_GEOMETRY} from './cat-geometry.js';
+import {MAX_HEALTH} from './hearts.js';
 
-export const PLAYER_MAX_HEALTH=10;
+export const PLAYER_MAX_HEALTH=MAX_HEALTH;
 export const ENEMY_MAX_HEALTH=PLAYER_MAX_HEALTH;
 export const DUEL = Object.freeze({health:PLAYER_MAX_HEALTH,enemyHealth:ENEMY_MAX_HEALTH,range:94,shotCooldown:.75,enemyInterval:5.4,shotSpeed:126,hitRadius:CAT_GEOMETRY.hitRadius*CAT_GEOMETRY.enemyScale*2.5,launchHeight:28,liftMultiplier:2.8});
 export function createDuelState(){
