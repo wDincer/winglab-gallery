@@ -22,6 +22,16 @@ Her iki modda da ekranda her kedi için **5 kalp** görünür. Her isabet yarım
 
 Nebula Wing ile aynı sunucuyu kullanan bu oyun kendi eşleştirme sırasına sahiptir. `/api/nyan/` altındaki SSE ve POST isteklerini de aynı Node.js sürecine yönlendir. [Oyun ve sunucu ayrıntıları](docs/nyan-duello.md)
 
+## GÖKBEY TEKNOFEST
+
+`/oyunlar/gokbey-teknofest/` adresinde klavye veya kamera kontrolünü seç. Her iki modda da 5,34 km boyunca 15 çift katlı geçit var.
+
+**Çok oyunculu** modda ilk gelen oyuncu pilot olur ve imha ediciyi bekler. İlk oyuncu kuleden, ikinci oyuncu karşı uçtan kalkar. Pilot 15 geçidi tamamlayınca kazanır. İmha edici pilota 5 kez isabet ettirerek veya ona çarparak kazanır. Ateş için Boşluk tuşunu ya da ekrandaki Ateş düğmesini basılı tut. Kaçan atışlar sayılmaz. Geçidi kaçıran pilot son kontrol noktasına döner ve aldığı isabetler korunur.
+
+**Tek oyunculu** modda kartallardan kaç, coin topla ve geçitlerin alt veya üst katından geç. Boşluk ile duraklatabilir, R ile yeni bir uçuş başlatabilirsin. İki modda da W ve S irtifayı, A ve D yönü değiştirir. G ile gaz ver, C ile kamerayı değiştir.
+
+Çevrimiçi eşleştirme için `/api/gokbey/stream` akışını ve `/api/gokbey/input`, `/api/gokbey/leave` isteklerini aynı Node.js sürecine yönlendir. Kamera görüntüsü cihazda işlenir. Uçuşu, geçitleri, isabetleri ve sonucu sunucu hesaplar.
+
 ## Docker Compose ile çalıştırma
 
 Docker Desktop veya Docker Engine ve Compose kurulu olmalıdır. Bu klasörde:

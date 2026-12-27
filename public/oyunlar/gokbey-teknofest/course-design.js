@@ -2,7 +2,7 @@ export const COURSE_DESIGN = {
   "version": 1,
   "course": {
     "name": "TEKNOFEST İstanbul",
-    "length": 2820,
+    "length": 5340,
     "corridorHalfWidth": 240,
     "mountainStart": 4000,
     "mountainEnd": 5000
@@ -15,7 +15,14 @@ export const COURSE_DESIGN = {
     1740,
     2100,
     2460,
-    2820
+    2820,
+    3180,
+    3540,
+    3900,
+    4260,
+    4620,
+    4980,
+    5340
   ],
   "turns": [],
   "caves": [],
@@ -64,6 +71,34 @@ export const COURSE_DESIGN = {
       [
         "coin",
         "boost"
+      ],
+      [
+        "coin",
+        "coin"
+      ],
+      [
+        "boost",
+        "coin"
+      ],
+      [
+        "coin",
+        "slow"
+      ],
+      [
+        "fog",
+        "coin"
+      ],
+      [
+        "coin",
+        "boost"
+      ],
+      [
+        "slow",
+        "coin"
+      ],
+      [
+        "coin",
+        "fog"
       ],
       [
         "coin",

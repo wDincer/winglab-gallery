@@ -1834,8 +1834,8 @@
     "files": [
       {
         "path": "app.js",
-        "size": 13663,
-        "sha256": "fb06346ddbfd7b37f7acf57a0bc8845a674274f0e0723592d3d62dd62daa2a57"
+        "size": 25759,
+        "sha256": "9a092fee092522e400311582fc892a0bfe16e8886f7f8246a6c724da333f0611"
       },
       {
         "path": "assets/bridge-reference.webp",
@@ -1874,13 +1874,13 @@
       },
       {
         "path": "course-design.js",
-        "size": 1235,
-        "sha256": "66563f54a9d46e3594fb91000bc109b603bae160527b4b057f4e0c05b5362776"
+        "size": 1676,
+        "sha256": "d5010e41f619aed3b0d1e057c403e16386bb9897e4d5e527e7c8f5ee243e3472"
       },
       {
         "path": "course.js",
-        "size": 4661,
-        "sha256": "4e303dece8350253d047dcf70574be8dd7e09a5dbf69f5fab85fb727b118fab0"
+        "size": 4672,
+        "sha256": "8a9d3a754f95b29e26cc3b55f122b21823c7deda5b8df64bf64ca22ad022b1ff"
       },
       {
         "path": "diamonds.css",
@@ -1914,8 +1914,8 @@
       },
       {
         "path": "festival.js",
-        "size": 7278,
-        "sha256": "7fc3d2a987011ae44e90fef2b241c7c5ce0c121414e7e30414a7b46138104610"
+        "size": 7473,
+        "sha256": "08c5e89c7886b5a714dfdfd7110f15d1fbe07565d6b364a0a35e6c2cab6af2f1"
       },
       {
         "path": "flight.js",
@@ -1929,8 +1929,23 @@
       },
       {
         "path": "index.html",
-        "size": 8271,
-        "sha256": "682a43c880a3c384f5e5e8041a24bed2855eea1939bd23607a6acaadd039b6f8"
+        "size": 11182,
+        "sha256": "8a86041e602e62de0d23b756d6861841d7a65549cf76687246ee503716ba91ae"
+      },
+      {
+        "path": "online-client.js",
+        "size": 3214,
+        "sha256": "f649955d3f2f1a1e6702b250f77fae5dceac196008dc2d1fd010b976ea2799cf"
+      },
+      {
+        "path": "online-sim.js",
+        "size": 9405,
+        "sha256": "30e74b592fbe356419fbcec10b41dab9607ae8cd30e18c3308b56a75def1647d"
+      },
+      {
+        "path": "online.css",
+        "size": 12677,
+        "sha256": "630b8271a00f8a0d4c1d64506144d3c72cee2e9d22094424c5334e2279031993"
       },
       {
         "path": "pose.js",
@@ -1939,8 +1954,8 @@
       },
       {
         "path": "scene.js",
-        "size": 13101,
-        "sha256": "b4ee55604ae2f1d01229d9b0611b01fda431cefae9b14ec9ef3c5bc83e53dbbd"
+        "size": 23350,
+        "sha256": "651aa8929bd5805e9c507fc52deed2a9d24328aab72eebc2130e18128c8cfe48"
       },
       {
         "path": "style.css",

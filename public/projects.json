@@ -381,23 +381,24 @@
     "genre": "Parkur",
     "image": "gokbey-teknofest.jpg",
     "accent": "#b45d4e",
-    "summary": "Kuleden kalk. GÖKBEY ile çift katlı köprülerin arasından geç.",
-    "description": "TEKNOFEST ortamındaki yüksek bir kuleden GÖKBEY helikopteriyle havalan. Sekiz çift katlı geçitte farklı güçlendirmeleri dene, coin topla ve havada dolaşan kartallardan kaçın.",
+    "summary": "GÖKBEY ile 15 geçidi aş veya çevrimiçi takipte pilotu durdur.",
+    "description": "Tek başına kuleden havalan, coin topla ve kartallardan kaç. Çevrimiçi uçuşta ilk oyuncu pilot olur. İkinci oyuncu imha edici olarak parkurun karşı ucundan kalkar.",
     "vehicle": "GÖKBEY helikopteri",
     "setting": "TEKNOFEST alanı",
-    "objective": "Çift katlı geçitleri tamamla ve kartallara çarpmadan coin topla.",
+    "objective": "Pilot 15 geçidi tamamlarsa kazanır. İmha edici, pilota 5 kez isabet ettirerek veya helikopterine çarparak kazanır.",
     "features": [
       "52 metrelik kuleden kalkış",
-      "Sekiz çift katlı geçit ve güçlendirmeler",
-      "Beş coinde kırmızı helikopter"
+      "5,34 km boyunca 15 çift katlı geçit",
+      "İki oyunculu çevrimiçi takip",
+      "5 coin ile kırmızı helikopter"
     ],
     "keys": [
       [
-        "↑ ↓",
+        "W S / ↑ ↓",
         "Yüksel / alçal"
       ],
       [
-        "← →",
+        "A D / ← →",
         "Yön değiştir"
       ],
       [
@@ -405,8 +406,12 @@
         "Gaz ver"
       ],
       [
+        "Boşluk",
+        "İmha edici olarak ateş et veya tek oyunculu uçuşu duraklat"
+      ],
+      [
         "R",
-        "Yeni tur başlat"
+        "Tek oyunculu uçuşu yeniden başlat"
       ]
     ],
     "gesture": "Helikopter, WINGLAB uçak kontrollerini kullanır. Kollarınla yön ve irtifayı, öne eğilerek gazı kontrol et."

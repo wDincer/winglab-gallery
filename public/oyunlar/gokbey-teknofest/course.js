@@ -1,4 +1,4 @@
-import { COURSE_DESIGN } from './course-design.js';
+import { COURSE_DESIGN } from './course-design.js?v=gokbey15';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 

@@ -1,0 +1,191 @@
+/* Keep the launch screen focused on control choice and the two game modes. */
+#simulator:focus { outline: none; }
+body:not(.setup) #airframe-label { display: none; }
+button { touch-action: manipulation; }
+.setup :is(.instruments,.mission,.coin-card,.controls,.camera-card,.body-throttle,.view-control,.next-gate,#reset,#pause,.effect-status),
+.duel :is(#pause,#reset,.coin-card,.key-hints,#hazard-note),.hunter .next-gate { display: none; }
+.setup .shade { background: linear-gradient(90deg,#06182ee8,#0b213a99 33%,#071d3705 75%),linear-gradient(#13263b66,transparent 30%); }
+.setup .intro { left: 7%; top: 52%; transform: translateY(-50%); width: min(355px, 86vw); max-width: none; }
+.intro > .eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 1.8px; }
+.setup h1 { font-size: clamp(44px, min(5.2vw, 8.1vh), 76px); letter-spacing: -.056em; margin: 20px 0; }
+.intro-facts { font-size: 13px; align-items: baseline; margin: 18px 0 30px; color: #d9e6f0; }
+.intro-facts b { font-weight: 600; font-size: 18px; }
+.input-pick { display: flex; padding: 4px; gap: 4px; border: 1px solid #cde8ff45; background: #081728aa; border-radius: 9px; margin: 0 0 14px; }
+.input-pick button { width: 50%; display: flex; gap: 9px; justify-content: center; align-items: center; padding: 9px 0; border-radius: 6px; background: transparent; color: #bccedf; font-size: 13px; }
+.input-pick [aria-pressed=true] { color: white; background: #30485f; box-shadow: inset 0 0 0 1px #d5e6ff11; }
+.input-pick svg,.start-choice svg,#fire svg { width: 19px; stroke: currentColor; stroke-linejoin: round; stroke-width: 1.6; fill: none; }
+.start-choice,.secondary { width: 100%; padding: 15px 19px; border-radius: 9px; background: #0b1d31d9; border: 1px solid #d9ebff66; margin-top: 10px; }
+.start-choice { display: flex; align-items: center; gap: 14px; text-align: left; font-size: 17px; font-weight: 600; transition: background .2s, transform .2s; }
+.start-choice svg { width: 27px; }
+.start-choice b { font-size: 23px; font-weight: 400; margin-left: auto; }
+.start-choice small { display: block; font-weight: 400; color: #d7e2f0; margin-top: 4px; font-size: 12px; }
+#choose-online { background: #d62d42; border-color: #ff8793; box-shadow: 0 9px 34px #92032433; margin-top: 0; }
+#choose-online small { color: #fff0f1; }
+#choose-online:hover { background: #ec364d; }
+.start-choice:hover,.secondary:hover { background: #254157; transform: translateY(-1px); }
+.secondary { font-size: 14px; }
+#input-note { font-size: 12px; margin: 15px 0 0; color: #e2ebf5; }
+#lobby h2 { font-size: clamp(30px,3.1vw,40px); line-height: 1.06; letter-spacing: -.042em; margin: 20px 0 16px; }
+#lobby p { font-size: 15px; line-height: 1.55; color: #e6f2ff; }
+#seats { border: 1px solid #cde8ff40; border-radius: 10px; background: #081828bd; margin: 22px 0 8px; padding: 0 15px; }
+#seats div { display: flex; align-items: center; gap: 10px; font-size: 15px; padding: 17px 0; }
+#seats div+div { border-top: 1px solid #b3d7ff33; }
+#seats small { margin-left: auto; color: #bccedf; }
+#seats i { width: 10px; height: 10px; border-radius: 50%; background: var(--mint); }
+#seats div+div i { background: transparent; border: 2px solid #ffffff40; border-top-color: white; animation: spin 1s infinite linear; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#countdown { position: absolute; z-index: 5; inset: 0; background: #0b1d31b3; display: grid; place-content: center; justify-items: center; padding: 8vw; text-align: center; pointer-events: none; }
+#count-role { color: var(--mint); letter-spacing: 2px; font-size: 14px; font-weight: bold; }
+#seconds { font-size: clamp(84px,12vw,130px); line-height: 1.2; }
+#count-task { width: min(88vw,480px); margin: 0; font-size: 18px; line-height: 1.5; }
+#leave { width: auto; padding: 0 13px; font-size: 13px; background: #14283fba; }
+.duel .mission h2 { margin: 10px 0 14px; }
+#combat { border-top: 1px solid #b3d7ff33; margin-top: 15px; padding-top: 12px; }
+.hit-summary,.rival-line { font-size: 10px; letter-spacing: .6px; color: #c6d9e9; display: flex; align-items: center; justify-content: space-between; }
+.hit-summary b,.rival-line strong { font-size: 14px; font-weight: 600; color: white; font-variant-numeric: tabular-nums; }
+#hit-meter { display: flex; gap: 5px; margin: 8px 0 13px; }
+#hit-meter i { flex: 1; height: 7px; background: #eef4ff2e; border-radius: 2px; }
+#hit-meter .hit { background: #ff5367; box-shadow: 0 0 10px #fb3b5744; }
+.duel .weather,.duel .next-gate p { display: none; }
+.duel .mission-bottom { font-size: 9px; letter-spacing: .6px; }
+.duel .next-gate { top: 365px; }
+.duel .next-gate strong,.duel .next-gate>div>span { font-size: 10px; }
+.duel #crosshair { top: 36%; font-size: 42px; text-shadow: 0 1px 3px #000b; color: #fff; }
+#rival-marker,#aim-note,.toast,.effect-status,.crosshair { pointer-events: none; }
+#rival-marker { position: absolute; transform: translate(-50%,-50%); width: 44px; height: 44px; border: 2px solid #ff5267; border-radius: 8px; box-shadow: 0 0 0 1px #111b; }
+#marker-text { background: #0a182de8; color: #fff; border-radius: 4px; font-size: 10px; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); padding: 5px 8px; white-space: nowrap; }
+#aim-note { position: absolute; top: 18%; left: 50%; transform: translateX(-50%); color: white; background: #132942df; border-radius: 6px; font-size: 13px; line-height: 1.3; padding: 9px 14px; text-align: center; }
+.locked #aim-note { background: #ad2036; }
+.hunter.locked #aim-note { background: #005951; }
+.hunter.locked #rival-marker { border-color: #50ffe0; }
+.hunter.locked #crosshair { color: #50ffe0; }
+#hit-flash { pointer-events: none; position: absolute; inset: 0; transition: opacity .26s; opacity: 0; box-shadow: inset 0 0 85px 20px #c91d3fa8; }
+.hunter #hit-flash { box-shadow: inset 0 0 45px #94ffe6bf; }
+#hit-flash.show { opacity: 1; transition: none; }
+#fire { position: absolute; right: 32px; bottom: 114px; background: #d32e45; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 16px; font-weight: bold; border-radius: 8px; padding: 15px 24px; border: 1px solid #ff9ba6; box-shadow: 0 4px 22px #07172826; }
+#fire kbd { font-size: 11px; color: white; }
+#fire::after { content: ''; position: absolute; inset: auto 8px 2px; height: 2px; background: white; transform: scaleX(var(--reload,1)); transform-origin: left; transition: transform .08s linear; }
+#rival-marker.distant { width: 16px; height: 16px; border-radius: 50%; }
+#steer { display: none; }
+#steer button,#fire { touch-action: none; user-select: none; }
+#fire:active { background: #9d0c20; }
+.duel .toast { top: 26%; }
+.toast { font-size: 12px; z-index: 2; }
+body:not(.setup) .shade { background: linear-gradient(#091b33ad,transparent 38%,transparent 60%,#0b213a99); }
+dialog li,dialog p { font-size: 14px; line-height: 1.55; }
+#result .result-stats span { font-size: 10px; }
+#result .primary { font-size: 15px; }
+#result .secondary { background: #233951; }
+.controls .control-dock b { font-size: 12px; }
+.controls .control-dock small,.mode-switch button,.keyboard-panel>div>span,.keyboard-panel label { font-size: 10px; }
+.body-throttle button.throttle-test,.body-throttle small,.key-hints,.key-hints kbd { font-size: 9px; }
+.duel.keyboard-mode .camera-card { display: none; }
+.duel.keyboard-mode .body-throttle { bottom: 30px; }
+.duel .controls { bottom: 24px; }
+.duel .keyboard-panel { display: none; }
+.duel .effect-status { top: 11%; }
+@media(max-height:780px){
+  .duel .next-gate { top: 312px; }
+  .setup .intro-facts { margin: 14px 0 20px; }
+}
+@media(max-width:1050px){
+  .setup .intro { left: 5%; width: min(315px,90vw); }
+  .duel.keyboard-mode .body-throttle { width: 165px; }
+  #aim-note { top: 26%; }
+  .duel .toast { top: 33%; }
+}
+@media(max-width:900px){
+  .duel .keyboard-panel,.duel .next-gate,.duel .view-control,.duel .weather { display: none; }
+  .duel .controls { bottom: 18px; }
+  .duel .mission { top: 82px; padding: 12px; }
+  .duel .mission-bottom { font-size: 8px; letter-spacing: 0; }
+  #fire { right: 16px; bottom: 105px; }
+  .duel.keyboard-mode .body-throttle { bottom: 110px; }
+}
+@media(pointer:coarse),(max-width:720px){
+  #steer { display: flex; position: absolute; left: 4%; bottom: 125px; gap: 5px; }
+  #steer button { min-width: 40px; height: 44px; padding: 0; background: #0e2539db; font-size: 21px; border-radius: 7px; border: 1px solid #ffffff55; }
+  #steer button:active { background: #a91c30; }
+  .keyboard-mode .camera-card,.keyboard-mode .next-gate { display: none; }
+  .keyboard-mode .body-throttle,.duel.keyboard-mode .body-throttle { bottom: 197px; }
+  .keyboard-mode:not(.duel) #steer { bottom: 210px; }
+  .keyboard-mode:not(.duel) .body-throttle { bottom: 270px; }
+}
+@media(max-width:620px){
+  .setup .intro { left: 6%; top: auto; bottom: 6%; transform: none; width: 88vw; }
+  .setup .shade { background: linear-gradient(0deg,#07192bfc,#0b213abe 45%,#07192b11 80%,#07192ba6); }
+  .setup h1 { font-size: 43px; margin: 16px 0; }
+  #leave { padding: 0 8px; font-size: 11px; }
+  .duel .instruments em,#marker-text { display: none; }
+  .duel .instruments { top: 72px; }
+  .duel .instruments>div>span { font-size: 8px; }
+  .duel .mission { top: 143px; left: 4%; width: 92%; display: grid; grid-template-columns: 1fr 1.12fr; column-gap: 14px; align-items: center; }
+  .duel .mission .eyebrow { display: none; }
+  .duel .mission h2 { grid-column: 1; margin: 0; font-size: 16px; }
+  .duel .mission-progress,.duel .mission-bottom { grid-column: 1; }
+  #combat { grid-area: 1/2/4/3; margin: 0; padding: 0; border: 0; }
+  .rival-line,.hit-summary { font-size: 8px; }
+  .rival-line strong,.hit-summary b { font-size: 11px; }
+  #hit-meter { margin: 5px 0; gap: 3px; }
+  #aim-note { top: 218px; white-space: nowrap; font-size: 11px; padding: 7px 11px; }
+  .duel .effect-status { top: 218px; right: 4%; left: auto; transform: none; }
+  .duel:has(.effect-status:not([hidden])) #aim-note { left: 4%; transform: none; }
+  .duel .toast { top: 52%; font-size: 11px; }
+  .duel .controls { width: 92%; }
+  .duel .control-dock { padding: 9px; gap: 5px; }
+  .controls .control-dock b { font-size: 10px; }
+  .controls .control-dock small { font-size: 9px; }
+  .controls .mode-switch button { font-size: 10px; padding: 9px 6px; }
+  #steer { bottom: 96px; }
+  .duel.keyboard-mode .body-throttle { bottom: 148px; width: 145px; }
+  .duel .body-throttle button.throttle-test { font-size: 8px; }
+  .duel .body-throttle small { display: none; }
+  #fire { bottom: 96px; right: 4%; padding: 12px 18px; font-size: 14px; }
+  #fire kbd { display: none; }
+  .duel:not(.keyboard-mode) .camera-card { bottom: 96px; }
+  .duel:not(.keyboard-mode) .body-throttle { bottom: 100px; right: 4%; left: auto; }
+  .hunter:not(.keyboard-mode) .body-throttle { bottom: 147px; }
+  .duel .camera-angles { padding: 5px; }
+}
+@media(max-width:620px) and (max-height:740px){
+  .setup .intro { bottom: 3%; }
+  .setup h1 { font-size: 32px; margin: 10px 0; }
+  .setup h1 br { display: none; }
+  .setup h1 span { margin-left: 6px; }
+  .start-choice { padding: 9px 13px; }
+  .setup .intro-facts { margin: 8px 0 16px; }
+  .duel.keyboard-mode .body-throttle { width: 120px; padding: 9px; }
+  .duel .body-throttle .meter { display: none; }
+}
+@media(max-height:640px){
+  .setup .intro { top: 70px; transform: none; max-height: calc(100dvh - 75px); overflow: auto; bottom: auto; }
+  .setup h1 { font-size: 37px; margin: 10px 0; }
+  .setup .intro-facts { margin: 10px 0 14px; }
+  .start-choice { padding: 9px 15px; }
+  .duel .mission { top: 72px; }
+  .duel .next-gate,.duel .effect-status,.duel .view-control,.duel .keyboard-panel { display: none; }
+  .duel .instruments { top: 74px; }
+  #aim-note { top: 35%; font-size: 10px; }
+}
+@media(max-height:510px){
+  .setup h1 { font-size: 30px; }
+  .setup h1 br,.intro>.eyebrow,.setup .intro-facts,#input-note { display: none; }
+  .setup h1 span { margin-left: 7px; }
+  .input-pick { margin: 0 0 6px; }
+  .input-pick button { padding: 4px; }
+  .start-choice { padding: 6px 12px; margin-top: 6px; font-size: 14px; }
+  .start-choice small { font-size: 10px; }
+  .duel .mission h2 { font-size: 14px; margin: 3px 0 6px; }
+  .duel .mission .eyebrow,.duel .instruments em,.duel .body-throttle,#aim-note { display: none; }
+  .duel .instruments b { font-size: 19px; }
+  #combat { margin-top: 6px; padding-top: 6px; }
+  #hit-meter { margin: 4px 0; }
+  .duel .controls { bottom: 5px; }
+  .duel .camera-card { bottom: 6px; width: 132px; }
+  .duel .camera-view { height: 55px; }
+  .duel #steer,.duel #fire { bottom: 68px; }
+}
+@media(max-width:620px) and (max-height:640px){
+  .duel .mission { top: 125px; }
+  #aim-note { top: 205px; }
+}
